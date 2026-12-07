@@ -13,6 +13,10 @@ import jakarta.ws.rs.core.Response;
 
 import java.io.IOException;
 
+/**
+ * Converts servlet-container error dispatches into the application's JSON
+ * error response format.
+ */
 @WebServlet("/error")
 public class ErrorPageServlet extends HttpServlet {
 

@@ -10,6 +10,10 @@ import jakarta.ws.rs.ext.Provider;
 
 import java.util.List;
 
+/**
+ * Maps bean-validation failures to a {@code 400 Bad Request} response with a
+ * sorted list of field-level validation messages.
+ */
 @Provider
 public class ConstraintViolationExceptionMapper implements ExceptionMapper<ConstraintViolationException> {
 

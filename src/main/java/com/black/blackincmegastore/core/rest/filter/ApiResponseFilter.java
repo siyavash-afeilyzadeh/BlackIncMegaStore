@@ -9,6 +9,10 @@ import jakarta.ws.rs.ext.Provider;
 
 import java.io.InputStream;
 
+/**
+ * Wraps successful JSON resource responses in the standard {@link ApiResponse}
+ * envelope while leaving errors, streams, and already-wrapped responses intact.
+ */
 @Provider
 public class ApiResponseFilter implements ContainerResponseFilter {
 

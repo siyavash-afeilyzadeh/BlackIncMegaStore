@@ -6,6 +6,16 @@ import jakarta.ws.rs.core.Response;
 import java.time.Instant;
 import java.util.List;
 
+/**
+ * Standard JSON envelope for successful and failed API responses.
+ *
+ * @param success whether the request completed successfully
+ * @param status the HTTP status code
+ * @param message an optional response message
+ * @param data the successful response payload, if any
+ * @param errors optional error details
+ * @param timestamp the response creation time in ISO-8601 format
+ */
 public record ApiResponse(
         boolean success,
         int status,

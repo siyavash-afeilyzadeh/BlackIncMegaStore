@@ -11,6 +11,13 @@ import jakarta.ws.rs.ext.Provider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/**
+ * Converts uncaught application exceptions into consistent JSON HTTP responses.
+ *
+ * <p>Business errors, malformed JSON, and JAX-RS exceptions retain their
+ * appropriate status; unexpected exceptions are logged and returned as
+ * internal-server errors.</p>
+ */
 @Provider
 public class GlobalExceptionMapper implements ExceptionMapper<Exception> {
 
