@@ -1,7 +1,7 @@
 package com.black.blackincmegastore.core.rest.exception;
 
-import com.mftplus.mftonlinestoreee.core.exception.BusinessException;
-import com.mftplus.mftonlinestoreee.core.rest.ApiResponse;
+import com.black.blackincmegastore.core.exception.BusinessException;
+import com.black.blackincmegastore.core.rest.ApiResponse;
 import jakarta.json.JsonException;
 import jakarta.ws.rs.WebApplicationException;
 import jakarta.ws.rs.core.MediaType;

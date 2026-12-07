@@ -1,6 +1,6 @@
 package com.black.blackincmegastore.core.rest.exception;
 
-import com.mftplus.mftonlinestoreee.core.rest.ApiResponse;
+import com.black.blackincmegastore.core.rest.ApiResponse;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Path;
