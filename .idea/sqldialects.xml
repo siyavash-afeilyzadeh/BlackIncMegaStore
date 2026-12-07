@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SqlDialectMappings">
+    <file url="file://$PROJECT_DIR$/src/main/resources/META-INF/sql/invoice-discount.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/src/main/resources/META-INF/sql/invoice-flow.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/src/main/resources/META-INF/sql/order-payment-optional.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/src/main/resources/META-INF/sql/security.sql" dialect="GenericSQL" />
+  </component>
+</project>

@@ -1,0 +1,1 @@
+ALTER TABLE orders ALTER COLUMN paymentid_id DROP NOT NULL;
