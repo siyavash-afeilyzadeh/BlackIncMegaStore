@@ -8,14 +8,18 @@ import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+/**
+ * Carries validated payment details for registering a payment against an order.
+ */
 
 public record InvoicePaymentRequest(
-        @NotNull PaymentType type,
-        @NotNull @Positive @Digits(integer = 13, fraction = 2) BigDecimal amount,
-        @Positive Long cashierId,
-        @Positive Long bankAccountId,
-        @Size(max = 4) String cardLastDigits,
-        @Size(max = 50) String trackingCode,
-        @Positive Long bankId,
-        @Size(max = 20) String chequeNumber,
-        LocalDate dueDate) {}
+        @NotNull PaymentType type, // Payment type.
+        @NotNull @Positive @Digits(integer = 13, fraction = 2) BigDecimal amount, // Payment amount.
+        @Positive Long cashierId, // Cashier identifier for cash payments.
+        @Positive Long bankAccountId, // Bank account identifier when required.
+        @Size(max = 4) String cardLastDigits, // Last digits of the payment card.
+        @Size(max = 50) String trackingCode, // Payment tracking code.
+        @Positive Long bankId, // Bank identifier when required.
+        @Size(max = 20) String chequeNumber, // Cheque number when applicable.
+        LocalDate dueDate // Cheque due date when applicable.
+) {}

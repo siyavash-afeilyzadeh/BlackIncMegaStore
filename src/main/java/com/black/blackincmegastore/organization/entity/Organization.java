@@ -12,6 +12,9 @@ import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLRestriction;
 
 import java.time.LocalDate;
+/**
+ * Represents a registered organization and its lifecycle status.
+ */
 
 @Entity
 @Table(name = "organizations")
@@ -24,30 +27,38 @@ import java.time.LocalDate;
 @SuperBuilder
 public class Organization extends BaseEntity {
 
+    // Registered organization name.
     @Column(nullable = false, length = 150)
     private String name;
 
+    // Unique registration number for the organization.
     @Column(name = "registration_number", nullable = false, length = 50)
     private String registrationNumber;
 
+    // Organization contact email address.
     @Column(length = 100)
     private String email;
 
+    // Organization website address.
     @Column(length = 100)
     private String website;
 
+    // Date the organization was established.
     @Column(name = "establishment_date")
     private LocalDate establishmentDate;
 
+    // Current organization lifecycle status.
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     @Builder.Default
     private OrganizationStatus status = OrganizationStatus.ACTIVE;
 
+    // Marks the resource as active.
     public void activate() {
         this.status = OrganizationStatus.ACTIVE;
     }
 
+    // Marks the resource as inactive.
     public void deactivate() {
         this.status = OrganizationStatus.INACTIVE;
     }

@@ -17,29 +17,39 @@ import jakarta.ws.rs.NotFoundException;
 
 import java.util.Arrays;
 import java.util.Objects;
+/**
+ * Applies and reverses order stock movements in inventories.
+ */
 
 @ApplicationScoped
 public class OrderInventoryService {
+    // Repository used to lock and resolve inventories.
     @Inject InventoryRepository inventories;
+    // Repository used to lock and update inventory items.
     @Inject InventoryItemRepository items;
+    // Repository used to record inventory movements.
     @Inject InventoryTransactionRepository transactions;
 
+    // Locks each distinct inventory in ID order to avoid lock-order conflicts.
     public void lockInventories(Long... ids) {
         Arrays.stream(ids).filter(Objects::nonNull).distinct().sorted().forEach(id ->
                 inventories.findByIdForUpdate(id).orElseThrow(() -> new NotFoundException("Inventory " + id + " not found")));
     }
 
+    // Applies the order stock movement and records that stock was applied.
     public void apply(Order order) {
         change(order, false);
         order.setStockApplied(true);
     }
 
+    // Reverses the order stock movement when it was previously applied.
     public void reverse(Order order) {
         if (!order.isStockApplied()) return;
         change(order, true);
         order.setStockApplied(false);
     }
 
+    // Applies or reverses inventory quantities and records each movement.
     private void change(Order order, boolean reverse) {
         for (OrderItem line : order.getOrderItems()) {
             boolean incoming = (order.getOrderType() == OrderType.BUY) != reverse;

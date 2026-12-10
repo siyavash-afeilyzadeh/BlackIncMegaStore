@@ -5,16 +5,21 @@ import com.black.blackincmegastore.core.mapper.MapStructConfig;
 import com.black.blackincmegastore.orders.dto.OrderDto;
 import com.black.blackincmegastore.orders.dto.OrderRequest;
 import com.black.blackincmegastore.orders.entity.Order;
-import com.black.blackincmegastore.orders.mapper.OrderItemMapper;
 import org.mapstruct.InjectionStrategy;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
-
-@Mapper(config = MapStructConfig.class, uses = OrderItemMapper.class,
-        injectionStrategy = InjectionStrategy.CONSTRUCTOR)
+/**
+ * Maps order entities and requests to response DTOs.
+ */
+@Mapper(
+        config = MapStructConfig.class,
+        uses = OrderItemMapper.class,
+        injectionStrategy = InjectionStrategy.CONSTRUCTOR
+)
 public interface OrderMapper extends BaseMapper<Order, OrderDto, OrderRequest> {
+
     @Override
     @Mapping(target = "customerId", source = "customer.id")
     @Mapping(target = "customerUsername", source = "customer.username")
@@ -26,6 +31,7 @@ public interface OrderMapper extends BaseMapper<Order, OrderDto, OrderRequest> {
     @Mapping(target = "trackingNumber", source = "delivery.trackingNumber")
     @Mapping(target = "deliveryAddress", source = "delivery.address")
     @Mapping(target = "courierId", source = "delivery.courier.id")
+    // Maps an order entity to a response DTO.
     OrderDto toDto(Order entity);
 
     @Override
@@ -41,6 +47,7 @@ public interface OrderMapper extends BaseMapper<Order, OrderDto, OrderRequest> {
     @Mapping(target = "delivery", ignore = true)
     @Mapping(target = "paidAmount", ignore = true)
     @Mapping(target = "pendingAmount", ignore = true)
+    // Maps a request to a new order entity.
     Order toEntity(OrderRequest request);
 
     @Override
@@ -56,5 +63,6 @@ public interface OrderMapper extends BaseMapper<Order, OrderDto, OrderRequest> {
     @Mapping(target = "delivery", ignore = true)
     @Mapping(target = "paidAmount", ignore = true)
     @Mapping(target = "pendingAmount", ignore = true)
+    // Copies request values while leaving service-managed order state unchanged.
     void updateEntity(OrderRequest request, @MappingTarget Order entity);
 }

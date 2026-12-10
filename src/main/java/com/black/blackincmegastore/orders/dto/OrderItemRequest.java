@@ -1,13 +1,13 @@
 package com.black.blackincmegastore.orders.dto;
 
-
-import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+/**
+ * Carries a product identifier and quantity for an order line.
+ */
 
-import java.math.BigDecimal;
-
-public record OrderItemRequest (
-        @NotNull @Positive Long productId,
-        @NotNull @Positive Integer quantity,
-        @NotNull @Positive @Digits(integer = 13, fraction = 2) BigDecimal unitPrice) {}
+public record OrderItemRequest(
+        @NotNull @Positive Long productId, // Product identifier.
+        @NotNull @Positive Integer quantity // Positive number of product units.
+) {
+}

@@ -25,21 +25,30 @@ import java.util.List;
 import java.util.Optional;
 
 // BranchDto reads the lazy organization, so read methods run in a transaction too.
+/**
+ * Implements branch management and organization status validation.
+ */
 @ApplicationScoped
 public class BranchServiceImpl implements BranchService {
+    // Repository used to persist and query this resource.
     @Inject
     private BranchRepository repository;
+    // Repository used to resolve organizations.
     @Inject
     private OrganizationRepository organizationRepository;
+    // Repository used to resolve and count departments.
     @Inject
     private DepartmentRepository departmentRepository;
+    // Mapper used to convert entities and DTOs.
     @Inject
     private BranchMapper mapper;
+    // Event source used to invalidate related cached DTOs.
     @Inject
     private Event<CacheInvalidation> cacheInvalidations;
 
     @Transactional
     @Override
+    // Creates a branch after checking its code and active organization.
     public BranchDto create(BranchRequest request) {
         checkBranchCodeIsFree(request, null);
         Organization organization = loadActiveOrganization(request.organizationId());
@@ -50,30 +59,35 @@ public class BranchServiceImpl implements BranchService {
 
     @Transactional
     @Override
+    // Finds a branch by its identifier.
     public Optional<BranchDto> findById(Long id) {
         return repository.findById(id).map(mapper::toDto);
     }
 
     @Transactional
     @Override
+    // Returns all active branches.
     public List<BranchDto> findAll() {
         return mapper.toDtoList(repository.findAll());
     }
 
     @Transactional
     @Override
+    // Returns a page of active branches.
     public PageResult<BranchDto> findAll(int page, int size) {
         return repository.findPage(page, size).map(mapper::toDto);
     }
 
     @Transactional
     @Override
+    // Returns branches belonging to the specified organization.
     public List<BranchDto> findByOrganization(Long organizationId) {
         return mapper.toDtoList(repository.findByOrganizationId(organizationId));
     }
 
     @Transactional
     @Override
+    // Updates a branch and clears cached department DTOs.
     public Optional<BranchDto> update(Long id, BranchRequest request) {
         return repository.findById(id)
                 .map(branch -> {
@@ -88,6 +102,7 @@ public class BranchServiceImpl implements BranchService {
 
     @Transactional
     @Override
+    // Deletes the branch when it has no departments.
     public Optional<BranchDto> deleteById(Long id) {
         return repository.findById(id)
                 .map(branch -> {
@@ -100,6 +115,7 @@ public class BranchServiceImpl implements BranchService {
 
     @Transactional
     @Override
+    // Marks the branch as active.
     public Optional<BranchDto> activate(Long id) {
         return repository.findById(id)
                 .map(branch -> {
@@ -110,6 +126,7 @@ public class BranchServiceImpl implements BranchService {
 
     @Transactional
     @Override
+    // Marks the branch as inactive.
     public Optional<BranchDto> deactivate(Long id) {
         return repository.findById(id)
                 .map(branch -> {
@@ -118,6 +135,7 @@ public class BranchServiceImpl implements BranchService {
                 });
     }
 
+    // Rejects a branch code already used by another active branch.
     private void checkBranchCodeIsFree(BranchRequest request, Long currentId) {
         repository.findByBranchCode(request.branchCode())
                 .filter(existing -> !existing.getId().equals(currentId))
@@ -126,6 +144,7 @@ public class BranchServiceImpl implements BranchService {
                 });
     }
 
+    // Loads the organization and ensures it is active.
     private Organization loadActiveOrganization(Long organizationId) {
         Organization organization = organizationRepository.findById(organizationId)
                 .orElseThrow(() -> new OrganizationNotFoundException(organizationId));
@@ -135,6 +154,7 @@ public class BranchServiceImpl implements BranchService {
         return organization;
     }
 
+    // Rejects branch deletion while departments still reference it.
     private void checkHasNoDepartments(Long id) {
         if (departmentRepository.countByBranchId(id) > 0) {
             throw new BranchHasDepartmentsException(id);

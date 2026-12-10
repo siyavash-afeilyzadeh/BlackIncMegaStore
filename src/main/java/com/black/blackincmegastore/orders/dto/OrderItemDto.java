@@ -3,15 +3,18 @@ package com.black.blackincmegastore.orders.dto;
 
 
 import java.math.BigDecimal;
+/**
+ * Exposes a product line included in an order.
+ */
 
 public record OrderItemDto (
-        Long id,
+        Long id, // Order line identifier.
 
-        Long productId,
+        Long productId, // Product identifier.
 
-        String productName,
+        String productName, // Product name.
 
-        Integer quantity,
+        Integer quantity, // Number of units ordered.
 
         BigDecimal unitPrice){
 }

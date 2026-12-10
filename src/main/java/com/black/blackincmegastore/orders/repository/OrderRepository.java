@@ -6,22 +6,29 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 
 import java.util.List;
+/**
+ * Provides persistence queries for customer orders.
+ */
 
 @ApplicationScoped
 public class OrderRepository extends BaseRepository<Order> {
 
+    // Creates an order repository instance.
     public OrderRepository() {
     }
 
+    // Creates an order repository instance.
     public OrderRepository(EntityManager entityManager) {
         super(entityManager);
     }
 
     @Override
+    // Returns the entity class managed by this repository.
     protected Class<Order> entityType() {
         return Order.class;
     }
 
+    // Returns orders belonging to the specified customer.
     public List<Order> findByCustomer(Long customerId) {
         return entityManager
                 .createQuery("select o from Order o"

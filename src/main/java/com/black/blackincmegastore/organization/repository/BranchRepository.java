@@ -7,22 +7,29 @@ import jakarta.persistence.EntityManager;
 
 import java.util.List;
 import java.util.Optional;
+/**
+ * Provides persistence queries for branches.
+ */
 
 @ApplicationScoped
 public class BranchRepository extends BaseRepository<Branch> {
 
+    // Creates a repository for container-managed persistence.
     public BranchRepository() {
     }
 
+    // Creates a repository for container-managed persistence.
     public BranchRepository(EntityManager entityManager) {
         super(entityManager);
     }
 
     @Override
+    // Returns the entity class managed by this repository.
     protected Class<Branch> entityType() {
         return Branch.class;
     }
 
+    // Returns branches belonging to the specified organization.
     public List<Branch> findByOrganizationId(Long organizationId) {
         return entityManager
                 .createQuery("select b from Branch b"
@@ -32,6 +39,7 @@ public class BranchRepository extends BaseRepository<Branch> {
                 .getResultList();
     }
 
+    // Counts branches belonging to the specified organization.
     public long countByOrganizationId(Long organizationId) {
         return entityManager
                 .createQuery("select count(b) from Branch b"
@@ -40,6 +48,7 @@ public class BranchRepository extends BaseRepository<Branch> {
                 .getSingleResult();
     }
 
+    // Finds a branch by its code.
     public Optional<Branch> findByBranchCode(String branchCode) {
         return findOneBy("branchCode", branchCode);
     }
