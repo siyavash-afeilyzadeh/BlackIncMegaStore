@@ -14,6 +14,10 @@ import org.hibernate.annotations.SQLRestriction;
 
 import java.util.List;
 
+/**
+ * Represents a bank that owns one or more financial accounts.
+ */
+
 @Entity
 @Table(name = "banks")
 @SQLDelete(sql = "update banks set deleted=true, deleted_at=current_timestamp where id=? and version=?")
@@ -26,13 +30,16 @@ import java.util.List;
 public class Bank extends BaseEntity {
 
     @Column(name= "bank_name" ,nullable = false, length = 100)
+    // The registered name of the bank.
     private String bankName;
 
 
     @Column(name = "bank_code",nullable = false, length = 20, unique = true)
+    // The unique code identifying the bank.
     private String bankCode;
 
     @OneToMany
     @Column(name = "bank_account",length = 100)
+    // The accounts associated with this bank.
     private List<BankAccount> bankAccounts;
 }

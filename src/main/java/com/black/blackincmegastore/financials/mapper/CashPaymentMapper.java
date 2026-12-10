@@ -8,6 +8,10 @@ import com.black.blackincmegastore.financials.entity.CashPayment;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+/**
+ * Maps cash payment entities and requests to API DTOs.
+ */
+
 
 @Mapper(config = MapStructConfig.class)
 public interface CashPaymentMapper extends BaseMapper<CashPayment, CashPaymentDto, CashPaymentRequest> {

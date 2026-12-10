@@ -22,23 +22,32 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Implements bank account management and account deletion safeguards.
+ */
+
 
 @ApplicationScoped
 @Loggable
 public class BankAccountServiceImpl implements BankAccountService {
     @Inject
+    // The bank account repository dependency used by this component.
     private BankAccountRepository bankAccountRepository;
 
     @Inject
+    // The bank repository dependency used by this component.
     private BankRepository bankRepository;
 
     @Inject
+    // The bank account mapper dependency used by this component.
     private BankAccountMapper bankAccountMapper;
     @Inject
+    // The payments dependency used by this component.
     private PaymentRepository payments;
 
     @Transactional
     @Override
+    // Performs the create operation.
     public BankAccountDto create(BankAccountRequest request) {
         checkAccountNumberIsFree(request, null);
         Bank bank = loadBank(request.bankId());
@@ -50,30 +59,35 @@ public class BankAccountServiceImpl implements BankAccountService {
 
     @Transactional
     @Override
+    // Returns the find by id result.
     public Optional<BankAccountDto> findById(Long id) {
         return bankAccountRepository.findById(id).map(bankAccountMapper::toDto);
     }
 
     @Transactional
     @Override
+    // Returns the find all result.
     public List<BankAccountDto> findAll() {
         return bankAccountMapper.toDtoList(bankAccountRepository.findAll());
     }
 
     @Transactional
     @Override
+    // Returns the find all result.
     public PageResult<BankAccountDto> findAll(int page, int size) {
         return bankAccountRepository.findPage(page, size).map(bankAccountMapper::toDto);
     }
 
     @Transactional
     @Override
+    // Returns accounts associated with the specified bank.
     public List<BankAccountDto> findByBank(Long bankId) {
         return bankAccountMapper.toDtoList(bankAccountRepository.findByBank(bankId));
     }
 
     @Transactional
     @Override
+    // Performs the update operation.
     public Optional<BankAccountDto> update(Long id, BankAccountRequest request) {
         return bankAccountRepository.findById(id)
                 .map(account -> {
@@ -87,6 +101,7 @@ public class BankAccountServiceImpl implements BankAccountService {
 
     @Transactional
     @Override
+    // Performs the delete by id operation.
     public Optional<BankAccountDto> deleteById(Long id) {
         return bankAccountRepository.findByIdForUpdate(id)
                 .map(account -> {
@@ -98,6 +113,7 @@ public class BankAccountServiceImpl implements BankAccountService {
     }
 
 
+    // Rejects an account number already used by another account.
     private void checkAccountNumberIsFree(BankAccountRequest request, Long currentId) {
         bankAccountRepository.findByAccountNumber(request.accountNumber())
                 .filter(existing -> !existing.getId().equals(currentId))
@@ -106,6 +122,7 @@ public class BankAccountServiceImpl implements BankAccountService {
                 });
     }
 
+    // Loads the referenced bank or raises a bank-not-found exception.
     private Bank loadBank(Long bankId) {
         return bankRepository.findById(bankId)
                 .orElseThrow(() -> new BankNotFoundException(bankId));

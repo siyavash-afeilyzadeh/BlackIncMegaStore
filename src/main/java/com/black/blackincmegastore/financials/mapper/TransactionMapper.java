@@ -9,6 +9,10 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
+/**
+ * Maps financial transaction entities and requests to API DTOs.
+ */
+
 
 @Mapper(config = MapStructConfig.class)
 public interface TransactionMapper extends BaseMapper<Transaction, TransactionDto, TransactionRequest> {

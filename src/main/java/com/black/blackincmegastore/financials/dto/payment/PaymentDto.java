@@ -8,14 +8,18 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 
+/**
+ * Provides the common API representation of an invoice payment.
+ */
 public record PaymentDto(
-        Long id,
-        Long orderId,
-        PaymentType type,
-        BigDecimal amount,
-        PaymentStatus status,
-        LocalDateTime createdAt,
-        Long bankAccountId,
-        PaymentDirection direction,
-        boolean posted) {
+        Long id, // The unique identifier of this financial record.
+        Long orderId, // The identifier of the associated invoice.
+        PaymentType type, // The payment method or transaction category.
+        BigDecimal amount, // The monetary payment or transaction amount.
+        PaymentStatus status, // The current payment lifecycle status.
+        LocalDateTime createdAt, // The timestamp when this record was created.
+        Long bankAccountId, // The identifier of the settlement bank account.
+        PaymentDirection direction, // Whether the payment is a receipt or payout.
+        boolean posted // Whether the payment has changed a balance and ledger.
+        ) {
 }

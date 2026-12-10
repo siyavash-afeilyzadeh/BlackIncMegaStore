@@ -9,6 +9,10 @@ import java.lang.annotation.Target;
 import static java.lang.annotation.ElementType.*;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
+/**
+ * Qualifies dependency injection by the supported payment method.
+ */
+
 @Qualifier
 @Retention(RUNTIME)
 @Target({TYPE, FIELD, PARAMETER, METHOD})

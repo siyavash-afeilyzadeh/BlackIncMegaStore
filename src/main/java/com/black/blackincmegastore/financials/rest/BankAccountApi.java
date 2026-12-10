@@ -13,6 +13,10 @@ import jakarta.ws.rs.core.Response;
 
 import java.util.List;
 
+/**
+ * Exposes bank account management endpoints.
+ */
+
 
 @RequestScoped
 @Path("/bankaccounts")
@@ -20,10 +24,12 @@ import java.util.List;
 @Consumes(MediaType.APPLICATION_JSON)
 public class BankAccountApi {
     @Inject
+    // The bank account service dependency used by this component.
     private BankAccountService bankAccountService;
 
 
     @GET
+    // Returns all bank accounts or filters by the supplied bank identifier.
     public List<BankAccountDto> getBankAccounts(@QueryParam("bankId") Long bankId) {
         if (bankId == null) {
             return bankAccountService.findAll();
@@ -33,11 +39,13 @@ public class BankAccountApi {
 
     @GET
     @Path("/{id}")
+    // Returns the account with the requested identifier or responds with HTTP 404.
     public BankAccountDto getBankAccount(@PathParam("id") Long id) {
         return bankAccountService.findById(id).orElseThrow(() -> notFound(id));
     }
 
     @POST
+    // Creates a bank account and returns HTTP 201 with its representation.
     public Response createBankAccount(@NotNull @Valid BankAccountRequest request) {
         return Response
                 .status(Response.Status.CREATED)
@@ -47,6 +55,7 @@ public class BankAccountApi {
 
     @PUT
     @Path("/{id}")
+    // Updates the bank account details.
     public Response updateBankAccount(@PathParam("id") Long id, @NotNull @Valid BankAccountRequest request) {
         return Response
                 .status(Response.Status.OK)
@@ -56,11 +65,13 @@ public class BankAccountApi {
 
     @DELETE
     @Path("/{id}")
+    // Deletes an account only when its balance is zero and no active payment uses it.
     public Response deleteBankAccount(@PathParam("id") Long id) {
         bankAccountService.deleteById(id).orElseThrow(() -> notFound(id));
         return Response.noContent().build();
     }
 
+    // Creates an HTTP 404 exception for the missing financial resource.
     private NotFoundException notFound(Long id) {
         return new NotFoundException("Bank account " + id + " not found");
     }

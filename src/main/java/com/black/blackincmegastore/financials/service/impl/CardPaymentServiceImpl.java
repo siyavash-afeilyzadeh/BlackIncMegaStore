@@ -22,26 +22,35 @@ import jakarta.transaction.Transactional;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Implements card payment creation and management.
+ */
+
 @ApplicationScoped
 @PaymentMethod(PaymentType.CARD)
 @Loggable
 public class CardPaymentServiceImpl implements CardPaymentService, InvoicePaymentHandler {
     @Inject
+    // The posting dependency used by this component.
     private PaymentPostingService posting;
 
     @Override
+    // Registers a payment using this payment method.
     public void register(Long orderId, InvoicePaymentRequest request) {
         create(new CardPaymentRequest(orderId, request.amount(), request.cardLastDigits(), request.trackingCode(), request.bankAccountId()));
     }
 
     @Inject
+    // The repository dependency used by this component.
     private CardPaymentRepository repository;
     @Inject
+    // The mapper dependency used by this component.
     private CardPaymentMapper mapper;
 
 
     @Transactional
     @Override
+    // Performs the create operation.
     public CardPaymentDto create(CardPaymentRequest request) {
         CardPayment payment = mapper.toEntity(request);
         if (request.cardLastDigits() == null || !request.cardLastDigits().matches("\\d{4}")
@@ -55,22 +64,26 @@ public class CardPaymentServiceImpl implements CardPaymentService, InvoicePaymen
     }
 
     @Override
+    // Returns the find by id result.
     public Optional<CardPaymentDto> findById(Long id) {
         return repository.findById(id).map(mapper::toDto);
     }
 
     @Override
+    // Returns the find all result.
     public List<CardPaymentDto> findAll() {
         return mapper.toDtoList(repository.findAll());
     }
 
     @Override
+    // Returns the find all result.
     public PageResult<CardPaymentDto> findAll(int page, int size) {
         return repository.findPage(page, size).map(mapper::toDto);
     }
 
     @Transactional
     @Override
+    // Performs the update operation.
     public Optional<CardPaymentDto> update(Long id, CardPaymentRequest request) {
         return repository.findById(id)
                 .map(payment -> {
@@ -82,6 +95,7 @@ public class CardPaymentServiceImpl implements CardPaymentService, InvoicePaymen
 
     @Transactional
     @Override
+    // Performs the delete by id operation.
     public Optional<CardPaymentDto> deleteById(Long id) {
         return repository.findById(id)
                 .map(payment -> {
@@ -92,6 +106,7 @@ public class CardPaymentServiceImpl implements CardPaymentService, InvoicePaymen
     }
 
 
+    // Requires the payment to remain pending before allowing changes.
     private void checkEditable(CardPayment payment) {
         if (payment.getStatus() != PaymentStatus.PENDING) {
             throw new PaymentNotEditableException(payment.getId(), payment.getStatus());

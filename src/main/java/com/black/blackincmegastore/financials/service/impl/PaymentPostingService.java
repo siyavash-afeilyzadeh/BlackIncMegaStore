@@ -16,14 +16,24 @@ import jakarta.ws.rs.NotFoundException;
 import java.math.BigDecimal;
 import java.util.Optional;
 
+/**
+ * Coordinates invoice payment validation, balance posting, reversals, and related locking.
+ */
+
 @ApplicationScoped
 public class PaymentPostingService {
+    // The orders dependency used by this component.
     @Inject OrderRepository orders;
+    // The accounts dependency used by this component.
     @Inject BankAccountRepository accounts;
+    // The cashiers dependency used by this component.
     @Inject CashierRepository cashiers;
+    // The transactions dependency used by this component.
     @Inject TransactionRepository transactions;
+    // The payments dependency used by this component.
     @Inject PaymentRepository payments;
 
+    // Locks the payment and invoice before a lifecycle change.
     public <T extends Payment> Optional<T> lockPayment(Long id, BaseRepository<T> repository) {
         Optional<Long> orderId = payments.findOrderId(id);
         if (orderId.isEmpty()) return Optional.empty();
@@ -31,6 +41,7 @@ public class PaymentPostingService {
         return repository.findByIdForUpdate(id);
     }
 
+    // Registers a payment using this payment method.
     public void register(Payment payment, Long accountId) {
         Order order = loadOrder(payment.getOrderId());
         BigDecimal amount = payment.getAmount();
@@ -49,6 +60,7 @@ public class PaymentPostingService {
         order.setPendingAmount(order.getPendingAmount().add(amount));
     }
 
+    // Posts the payment to the selected balance and marks it completed.
     public void complete(Payment payment) {
         Order order = loadOrder(payment.getOrderId());
         if (payment.getStatus() != PaymentStatus.PENDING || payment.isPosted())
@@ -63,6 +75,7 @@ public class PaymentPostingService {
         payment.setStatus(PaymentStatus.COMPLETED);
     }
 
+    // Releases a pending payment or reverses a completed posting.
     public void release(Payment payment, PaymentStatus status) {
         Order order = loadOrder(payment.getOrderId());
         if (payment.getStatus() == PaymentStatus.COMPLETED) {
@@ -77,6 +90,7 @@ public class PaymentPostingService {
         payment.setStatus(status);
     }
 
+    // Cancels active payments associated with the order.
     public void cancelAll(Order order) {
         var records = payments.findByOrder(order.getId()).stream().filter(payment ->
                 payment.getStatus() == PaymentStatus.PENDING || payment.getStatus() == PaymentStatus.COMPLETED).toList();
@@ -90,10 +104,12 @@ public class PaymentPostingService {
         }
     }
 
+    // Locks and loads the invoice or raises HTTP 404.
     private Order loadOrder(Long id) {
         return orders.findByIdForUpdate(id).orElseThrow(() -> new NotFoundException("Invoice " + id + " not found"));
     }
 
+    // Applies or reverses a payment amount on its cashbox or bank account.
     private void moveMoney(Payment payment, boolean reverse) {
         boolean incoming = (payment.getDirection() == PaymentDirection.RECEIPT) != reverse;
         BigDecimal delta = incoming ? payment.getAmount() : payment.getAmount().negate();

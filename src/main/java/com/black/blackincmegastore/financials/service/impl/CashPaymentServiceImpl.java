@@ -25,28 +25,38 @@ import jakarta.transaction.Transactional;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Implements cash payment creation and management.
+ */
+
 @ApplicationScoped
 @PaymentMethod(PaymentType.CASH)
 @Loggable
 public class CashPaymentServiceImpl implements CashPaymentService, InvoicePaymentHandler {
     @Inject
+    // The posting dependency used by this component.
     private PaymentPostingService posting;
 
     @Override
+    // Registers a payment using this payment method.
     public void register(Long orderId, InvoicePaymentRequest request) {
         create(new CashPaymentRequest(orderId, request.amount(), request.cashierId()));
     }
 
     @Inject
+    // The repository dependency used by this component.
     private CashPaymentRepository repository;
     @Inject
+    // The cashier repository dependency used by this component.
     private CashierRepository cashierRepository;
     @Inject
+    // The mapper dependency used by this component.
     private CashPaymentMapper mapper;
 
 
     @Transactional
     @Override
+    // Performs the create operation.
     public CashPaymentDto create(CashPaymentRequest request) {
         Cashier cashier = loadCashier(request.cashierId());
 
@@ -61,24 +71,28 @@ public class CashPaymentServiceImpl implements CashPaymentService, InvoicePaymen
 
     @Transactional
     @Override
+    // Returns the find by id result.
     public Optional<CashPaymentDto> findById(Long id) {
         return repository.findById(id).map(mapper::toDto);
     }
 
     @Transactional
     @Override
+    // Returns the find all result.
     public List<CashPaymentDto> findAll() {
         return mapper.toDtoList(repository.findAll());
     }
 
     @Transactional
     @Override
+    // Returns the find all result.
     public PageResult<CashPaymentDto> findAll(int page, int size) {
         return repository.findPage(page, size).map(mapper::toDto);
     }
 
     @Transactional
     @Override
+    // Performs the update operation.
     public Optional<CashPaymentDto> update(Long id, CashPaymentRequest request) {
         return repository.findById(id)
                 .map(payment -> {
@@ -93,6 +107,7 @@ public class CashPaymentServiceImpl implements CashPaymentService, InvoicePaymen
 
     @Transactional
     @Override
+    // Performs the delete by id operation.
     public Optional<CashPaymentDto> deleteById(Long id) {
         return repository.findById(id)
                 .map(payment -> {
@@ -103,12 +118,14 @@ public class CashPaymentServiceImpl implements CashPaymentService, InvoicePaymen
     }
 
 
+    // Requires the payment to remain pending before allowing changes.
     private void checkEditable(CashPayment payment) {
         if (payment.getStatus() != PaymentStatus.PENDING) {
             throw new PaymentNotEditableException(payment.getId(), payment.getStatus());
         }
     }
 
+    // Loads the referenced cashier or raises a cashier-not-found exception.
     private Cashier loadCashier(Long cashierId) {
         return cashierRepository.findById(cashierId)
                 .orElseThrow(() -> new CashierNotFoundException(cashierId));

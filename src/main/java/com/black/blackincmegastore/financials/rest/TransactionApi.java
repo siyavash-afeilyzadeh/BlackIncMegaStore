@@ -13,6 +13,10 @@ import jakarta.ws.rs.core.Response;
 
 import java.util.List;
 
+/**
+ * Exposes ledger endpoints for a bank account.
+ */
+
 
 @RequestScoped
 @Path("/bankaccounts/{bankAccountId}/transactions")
@@ -21,14 +25,17 @@ import java.util.List;
 @Consumes(MediaType.APPLICATION_JSON)
 public class TransactionApi {
     @Inject
+    // The transaction service dependency used by this component.
     private TransactionService transactionService;
 
     @GET
+    // Returns transaction history for the selected bank account or cashbox.
     public List<TransactionDto> getTransactions(@PathParam("bankAccountId") Long bankAccountId) {
         return transactionService.findByBankAccount(bankAccountId);
     }
 
     @POST
+    // Registers and posts a transaction for the selected account or cashbox.
     public Response registerTransaction(@PathParam("bankAccountId") Long bankAccountId,
                                         @NotNull @Valid TransactionRequest request) {
         TransactionDto transaction = transactionService.register(bankAccountId, request)

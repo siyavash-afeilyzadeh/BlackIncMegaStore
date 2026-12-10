@@ -7,6 +7,10 @@ import com.black.blackincmegastore.financials.dto.cashier.CashierRequest;
 import com.black.blackincmegastore.financials.entity.Cashier;
 import org.mapstruct.Mapper;
 
+/**
+ * Maps cashier entities and requests to API DTOs.
+ */
+
 @Mapper(config = MapStructConfig.class)
 public interface CashierMapper extends BaseMapper<Cashier, CashierDto, CashierRequest> {
 }

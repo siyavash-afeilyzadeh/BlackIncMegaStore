@@ -8,6 +8,10 @@ import com.black.blackincmegastore.financials.entity.BankAccount;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+/**
+ * Maps bank account entities and requests to API DTOs.
+ */
+
 @Mapper(config = MapStructConfig.class)
 public interface BankAccountMapper extends BaseMapper<BankAccount, BankAccountDto, BankAccountRequest> {
     @Override

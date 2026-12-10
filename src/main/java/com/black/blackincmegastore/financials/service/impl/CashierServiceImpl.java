@@ -22,20 +22,29 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Implements cashier cashbox management and opening balance recording.
+ */
+
 @ApplicationScoped
 @Loggable
 public class CashierServiceImpl implements CashierService {
     @Inject
+    // The repository dependency used by this component.
     private CashierRepository repository;
     @Inject
+    // The mapper dependency used by this component.
     private CashierMapper mapper;
     @Inject
+    // The transactions dependency used by this component.
     private TransactionRepository transactions;
     @Inject
+    // The payments dependency used by this component.
     private PaymentRepository payments;
 
     @Transactional
     @Override
+    // Performs the create operation.
     public CashierDto create(CashierRequest request) {
         checkEmployeeCodeIsFree(request, null);
         Cashier cashier = mapper.toEntity(request);
@@ -49,22 +58,26 @@ public class CashierServiceImpl implements CashierService {
     }
 
     @Override
+    // Returns the find by id result.
     public Optional<CashierDto> findById(Long id) {
         return repository.findById(id).map(mapper::toDto);
     }
 
     @Override
+    // Returns the find all result.
     public List<CashierDto> findAll() {
         return mapper.toDtoList(repository.findAll());
     }
 
     @Override
+    // Returns the find all result.
     public PageResult<CashierDto> findAll(int page, int size) {
         return repository.findPage(page, size).map(mapper::toDto);
     }
 
     @Transactional
     @Override
+    // Performs the update operation.
     public Optional<CashierDto> update(Long id, CashierRequest request) {
         return repository.findById(id)
                 .map(cashier -> {
@@ -76,6 +89,7 @@ public class CashierServiceImpl implements CashierService {
 
     @Transactional
     @Override
+    // Performs the delete by id operation.
     public Optional<CashierDto> deleteById(Long id) {
         return repository.findByIdForUpdate(id)
                 .map(cashier -> {
@@ -87,6 +101,7 @@ public class CashierServiceImpl implements CashierService {
     }
 
 
+    // Rejects an employee code already used by another cashier.
     private void checkEmployeeCodeIsFree(CashierRequest request, Long currentId) {
         repository.findByEmployeeCode(request.employeeCode())
                 .filter(existing -> !existing.getId().equals(currentId))

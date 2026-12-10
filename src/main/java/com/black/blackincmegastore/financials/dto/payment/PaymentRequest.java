@@ -6,8 +6,12 @@ import jakarta.validation.constraints.Positive;
 
 import java.math.BigDecimal;
 
+/**
+ * Carries the common invoice and amount details for a payment.
+ */
 public record PaymentRequest(
-        @NotNull @Positive Long orderId,
-        @NotNull @Positive BigDecimal amount,
-        @NotNull PaymentType type) {
+        @NotNull @Positive Long orderId, // The identifier of the associated invoice.
+        @NotNull @Positive BigDecimal amount, // The monetary payment or transaction amount.
+        @NotNull PaymentType type // The payment method or transaction category.
+        ) {
 }

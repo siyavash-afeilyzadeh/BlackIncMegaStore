@@ -6,6 +6,10 @@ import com.black.blackincmegastore.financials.dto.chequepayment.ChequePaymentReq
 
 import java.util.Optional;
 
+/**
+ * Defines operations for cheque payments and their clearing outcomes.
+ */
+
 public interface ChequePaymentService extends BaseService<ChequePaymentRequest, ChequePaymentDto> {
 
 

@@ -8,6 +8,10 @@ import com.black.blackincmegastore.financials.entity.ChequePayment;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+/**
+ * Maps cheque payment entities and requests to API DTOs.
+ */
+
 
 @Mapper(config = MapStructConfig.class)
 public interface ChequePaymentMapper extends BaseMapper<ChequePayment, ChequePaymentDto, ChequePaymentRequest> {

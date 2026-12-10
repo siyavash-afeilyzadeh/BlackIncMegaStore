@@ -15,6 +15,10 @@ import jakarta.ws.rs.core.Response;
 
 import java.util.List;
 
+/**
+ * Exposes cash payment endpoints.
+ */
+
 @RequestScoped
 @Path("/payments/cash")
 @Produces(MediaType.APPLICATION_JSON)
@@ -22,20 +26,24 @@ import java.util.List;
 public class CashPaymentApi {
     @Inject
     @PaymentMethod(PaymentType.CASH)
+    // The cash payment service dependency used by this component.
     private CashPaymentService cashPaymentService;
 
     @GET
+    // Returns the find all result.
     public List<CashPaymentDto> findAll() {
         return cashPaymentService.findAll();
     }
 
     @GET
     @Path("/{id}")
+    // Returns the find by id result.
     public CashPaymentDto findById(@PathParam("id") Long id) {
         return cashPaymentService.findById(id).orElseThrow(() -> new NotFoundException("Payment " + id + " not found"));
     }
 
     @POST
+    // Creates and immediately posts a cash payment.
     public Response createCashPayment(@NotNull @Valid CashPaymentRequest request) {
         return Response
                 .status(Response.Status.CREATED)

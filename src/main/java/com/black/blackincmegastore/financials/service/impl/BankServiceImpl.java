@@ -18,18 +18,26 @@ import jakarta.transaction.Transactional;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Implements bank management and bank usage checks.
+ */
+
 @ApplicationScoped
 @Loggable
 public class BankServiceImpl implements BankService {
     @Inject
+    // The repository dependency used by this component.
     private BankRepository repository;
     @Inject
+    // The bank account repository dependency used by this component.
     private BankAccountRepository bankAccountRepository;
     @Inject
+    // The bank mapper dependency used by this component.
     private BankMapper bankMapper;
 
     @Transactional
     @Override
+    // Performs the create operation.
     public BankDto create(BankRequest request) {
         checkCodeIsFree(request, null);
         Bank bank = bankMapper.toEntity(request);
@@ -37,22 +45,26 @@ public class BankServiceImpl implements BankService {
     }
 
     @Override
+    // Returns the find by id result.
     public Optional<BankDto> findById(Long id) {
         return repository.findById(id).map(bankMapper::toDto);
     }
 
     @Override
+    // Returns the find all result.
     public List<BankDto> findAll() {
         return bankMapper.toDtoList(repository.findAll());
     }
 
     @Override
+    // Returns the find all result.
     public PageResult<BankDto> findAll(int page, int size) {
         return repository.findPage(page, size).map(bankMapper::toDto);
     }
 
     @Transactional
     @Override
+    // Performs the update operation.
     public Optional<BankDto> update(Long id, BankRequest request) {
         return repository.findById(id)
                 .map(bank -> {
@@ -64,6 +76,7 @@ public class BankServiceImpl implements BankService {
 
     @Transactional
     @Override
+    // Performs the delete by id operation.
     public Optional<BankDto> deleteById(Long id) {
         return repository.findById(id)
                 .map(bank -> {
@@ -74,6 +87,7 @@ public class BankServiceImpl implements BankService {
     }
 
 
+    // Rejects a bank code already used by another bank.
     private void checkCodeIsFree(BankRequest request, Long currentId) {
         repository.findByCode(request.bankCode())
                 .filter(existing -> !existing.getId().equals(currentId))
@@ -83,6 +97,7 @@ public class BankServiceImpl implements BankService {
     }
 
 
+    // Rejects bank deletion while bank accounts still reference it.
     private void checkNotInUse(Long bankId) {
         if (bankAccountRepository.countByBank(bankId) > 0) {
             throw new BankInUseException(bankId);

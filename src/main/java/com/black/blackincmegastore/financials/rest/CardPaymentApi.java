@@ -15,6 +15,10 @@ import jakarta.ws.rs.core.Response;
 
 import java.util.List;
 
+/**
+ * Exposes card payment endpoints.
+ */
+
 @RequestScoped
 @Path("/payments/card")
 @Produces(MediaType.APPLICATION_JSON)
@@ -22,20 +26,24 @@ import java.util.List;
 public class CardPaymentApi {
     @Inject
     @PaymentMethod(PaymentType.CARD)
+    // The card payment service dependency used by this component.
     private CardPaymentService cardPaymentService;
 
     @GET
+    // Returns the find all result.
     public List<CardPaymentDto> findAll() {
         return cardPaymentService.findAll();
     }
 
     @GET
     @Path("/{id}")
+    // Returns the find by id result.
     public CardPaymentDto findById(@PathParam("id") Long id) {
         return cardPaymentService.findById(id).orElseThrow(() -> new NotFoundException("Payment " + id + " not found"));
     }
 
     @POST
+    // Creates and immediately posts a card payment.
     public Response createCardPayment(@NotNull @Valid CardPaymentRequest request) {
         return Response
                 .status(Response.Status.CREATED)
