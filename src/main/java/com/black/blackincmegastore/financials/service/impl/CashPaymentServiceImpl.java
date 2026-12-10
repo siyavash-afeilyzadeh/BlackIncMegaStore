@@ -38,9 +38,9 @@ public class CashPaymentServiceImpl implements CashPaymentService, InvoicePaymen
     private PaymentPostingService posting;
 
     @Override
-    // Registers a payment using this payment method.
-    public void register(Long orderId, InvoicePaymentRequest request) {
-        create(new CashPaymentRequest(orderId, request.amount(), request.cashierId()));
+    @Transactional
+    public Long register(Long orderId, InvoicePaymentRequest request) {
+        return create(new CashPaymentRequest(orderId, request.amount(), request.cashierId())).id();
     }
 
     @Inject

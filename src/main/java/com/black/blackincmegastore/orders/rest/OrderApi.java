@@ -4,7 +4,9 @@ package com.black.blackincmegastore.orders.rest;
 import com.black.blackincmegastore.core.dto.PageResult;
 import com.black.blackincmegastore.orders.dto.OrderDto;
 import com.black.blackincmegastore.orders.dto.OrderRequest;
+import com.black.blackincmegastore.orders.dto.InvoicePaymentRequest;
 import com.black.blackincmegastore.orders.service.OrderService;
+import com.black.blackincmegastore.financials.service.impl.InvoicePaymentService;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
@@ -14,6 +16,8 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.UriInfo;
+import jakarta.ws.rs.core.Context;
 
 import java.util.List;
 /**
@@ -28,6 +32,13 @@ public class OrderApi {
     // Service used to execute order operations.
     @Inject
     private OrderService orderService;
+
+    // Financial service that routes order payments to their method-specific workflows.
+    @Inject
+    private InvoicePaymentService invoicePaymentService;
+
+    @Context
+    private UriInfo uriInfo;
 
     @GET
     // Returns all orders.
@@ -121,6 +132,25 @@ public class OrderApi {
         return Response
                 .status(Response.Status.OK)
                 .entity(orderService.deliver(id).orElseThrow(() -> notFound(id)))
+                .build();
+    }
+
+    /**
+     * Registers a cash, card, or cheque payment against an existing order.
+     * Cash and card payments are posted immediately; cheques remain pending until cleared.
+     *
+     * @param id order identifier
+     * @param request payment method and payment details
+     * @return HTTP 201 with a Location header for the created payment
+     */
+    @POST
+    @Path("/{id}/payments")
+    public Response registerPayment(@PathParam("id") Long id, @NotNull @Valid InvoicePaymentRequest request) {
+        Long paymentId = invoicePaymentService.register(id, request);
+        return Response.created(uriInfo.getBaseUriBuilder()
+                        .path("payments")
+                        .path(paymentId.toString())
+                        .build())
                 .build();
     }
 

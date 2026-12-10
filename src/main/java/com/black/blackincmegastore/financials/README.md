@@ -75,6 +75,14 @@ All endpoints produce and consume JSON. No role annotations are declared in thes
 
 The generic payment create/update service does not accept writes; create through the method-specific routes. `PaymentRequest` is therefore not a supported generic payment creation endpoint.
 
+Orders also expose `POST /api/v1/orders/{id}/payments`, which routes the shared
+`InvoicePaymentRequest` to the existing cash, card, or cheque workflow and
+returns `201 Created` with a Location header for the resulting payment. Cash
+and card payments post immediately; cheque payments remain pending until
+cleared or bounced. The endpoint does not provide idempotency keys, so callers
+must not retry a request whose outcome is unknown without first checking the
+order's payment list.
+
 ### Ledger transactions
 
 | Method | Path | Behavior |

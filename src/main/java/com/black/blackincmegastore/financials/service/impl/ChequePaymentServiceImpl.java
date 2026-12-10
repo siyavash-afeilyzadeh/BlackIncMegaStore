@@ -39,9 +39,9 @@ public class ChequePaymentServiceImpl implements ChequePaymentService, InvoicePa
     private PaymentPostingService posting;
 
     @Override
-    // Registers a payment using this payment method.
-    public void register(Long orderId, InvoicePaymentRequest request) {
-        create(new ChequePaymentRequest(orderId, request.amount(), request.bankId(), request.chequeNumber(), request.dueDate(), request.bankAccountId()));
+    @Transactional
+    public Long register(Long orderId, InvoicePaymentRequest request) {
+        return create(new ChequePaymentRequest(orderId, request.amount(), request.bankId(), request.chequeNumber(), request.dueDate(), request.bankAccountId())).id();
     }
 
     @Inject

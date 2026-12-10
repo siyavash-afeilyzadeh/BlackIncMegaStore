@@ -35,9 +35,9 @@ public class CardPaymentServiceImpl implements CardPaymentService, InvoicePaymen
     private PaymentPostingService posting;
 
     @Override
-    // Registers a payment using this payment method.
-    public void register(Long orderId, InvoicePaymentRequest request) {
-        create(new CardPaymentRequest(orderId, request.amount(), request.cardLastDigits(), request.trackingCode(), request.bankAccountId()));
+    @Transactional
+    public Long register(Long orderId, InvoicePaymentRequest request) {
+        return create(new CardPaymentRequest(orderId, request.amount(), request.cardLastDigits(), request.trackingCode(), request.bankAccountId())).id();
     }
 
     @Inject

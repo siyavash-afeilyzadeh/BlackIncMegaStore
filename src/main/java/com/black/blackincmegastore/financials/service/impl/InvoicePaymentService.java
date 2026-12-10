@@ -22,14 +22,22 @@ public class InvoicePaymentService {
     // The cheque dependency used by this component.
     @Inject @PaymentMethod(CHEQUE) InvoicePaymentHandler cheque;
 
-    // Registers a payment using this payment method.
-    public void register(Long orderId, InvoicePaymentRequest request) {
-        if (request == null) return;
+    /**
+     * Routes an order payment to the handler selected by its payment type.
+     *
+     * @param orderId order receiving the payment
+     * @param request payment method and method-specific details
+     * @return identifier of the created payment
+     * @throws jakarta.ws.rs.BadRequestException if the request or payment type is missing
+     */
+    public Long register(Long orderId, InvoicePaymentRequest request) {
+        if (request == null) throw new BadRequestException("Payment details are required");
         if (request.type() == null) throw new BadRequestException("Payment type is required");
         switch (request.type()) {
-            case CASH -> cash.register(orderId, request);
-            case CARD -> card.register(orderId, request);
-            case CHEQUE -> cheque.register(orderId, request);
+            case CASH -> { return cash.register(orderId, request); }
+            case CARD -> { return card.register(orderId, request); }
+            case CHEQUE -> { return cheque.register(orderId, request); }
         }
+        throw new BadRequestException("Unsupported payment type");
     }
 }

@@ -7,5 +7,12 @@ import com.black.blackincmegastore.orders.dto.InvoicePaymentRequest;
  */
 
 public interface InvoicePaymentHandler {
-    void register(Long orderId, InvoicePaymentRequest request);
+    /**
+     * Registers a payment against an order and returns its persistent identifier.
+     *
+     * @param orderId order receiving the payment
+     * @param request validated payment details
+     * @return identifier of the created payment
+     */
+    Long register(Long orderId, InvoicePaymentRequest request);
 }

@@ -45,7 +45,7 @@ cannot exceed the subtotal. The order total is subtotal minus discount.
 order and shipping statuses, inventory and delivery details, and flags that
 indicate whether the order is editable or cancellable. `InvoicePaymentRequest`
 is shared with the financials package for registering cash, card, or cheque
-payments against an order; it is not an endpoint on `OrderApi`.
+payments against an order.
 
 ## Order and shipping lifecycle
 
@@ -84,6 +84,7 @@ application and TomEE security configuration.
 | `PUT` | `/api/v1/orders/{id}/cancel` | Cancel a new order |
 | `PUT` | `/api/v1/orders/{id}/ship` | Dispatch a confirmed order with pending shipping |
 | `PUT` | `/api/v1/orders/{id}/deliver` | Confirm delivery for a shipped order |
+| `POST` | `/api/v1/orders/{id}/payments` | Register an order payment; returns `201 Created` with a Location header for the payment |
 
 ### Create an order
 
@@ -115,8 +116,12 @@ deletion through `OrderApi` therefore do not currently apply or reverse
 inventory stock through this helper.
 
 Invoice payment registration is handled by the `financials` package. That
-package uses `InvoicePaymentRequest` and updates payment state separately from
-the order CRUD and shipping endpoints documented here.
+package uses `InvoicePaymentRequest` through `POST /api/v1/orders/{id}/payments`.
+Cash and card payments are posted immediately; cheque payments reserve the
+order balance and remain pending until cleared or bounced. Payment listing and
+subsequent lifecycle actions remain available through the `/api/v1/payments`
+resources. Each POST represents a new payment; clients must avoid retrying an
+uncertain submission because the current API has no idempotency key.
 
 ## Errors and persistence notes
 
