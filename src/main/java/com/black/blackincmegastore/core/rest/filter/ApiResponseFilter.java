@@ -17,6 +17,7 @@ import java.io.InputStream;
 public class ApiResponseFilter implements ContainerResponseFilter {
 
     @Override
+    // Wraps eligible endpoint results in the standard API response envelope.
     public void filter(ContainerRequestContext request, ContainerResponseContext response) {
         if (!shouldWrap(response)) {
             return;
@@ -27,6 +28,7 @@ public class ApiResponseFilter implements ContainerResponseFilter {
                 MediaType.APPLICATION_JSON_TYPE);
     }
 
+    // Determines whether an HTTP response should use the standard envelope.
     private boolean shouldWrap(ContainerResponseContext response) {
         Object entity = response.getEntity();
         MediaType mediaType = response.getMediaType();

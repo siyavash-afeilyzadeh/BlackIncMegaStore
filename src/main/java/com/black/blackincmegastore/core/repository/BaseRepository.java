@@ -25,31 +25,39 @@ import java.util.Optional;
  */
 public abstract class BaseRepository<T extends BaseEntity> {
 
+    // Persistence context used to execute database operations.
     @Inject
     protected EntityManager entityManager;
 
+    // Creates a repository for container-managed persistence.
     protected BaseRepository() {
     }
 
+    // Creates a repository with the supplied persistence context.
     protected BaseRepository(EntityManager entityManager) {
         this.entityManager = entityManager;
     }
 
+    // Returns the entity class managed by this repository.
     protected abstract Class<T> entityType();
 
+    // Returns the JPA entity name managed by this repository.
     protected String entityName() {
         return entityManager.getMetamodel().entity(entityType()).getName();
     }
 
+    // Persists a new entity and returns it.
     public T save(T entity) {
         entityManager.persist(entity);
         return entity;
     }
 
+    // Merges entity changes into the persistence context.
     public T update(T entity){
         return entityManager.merge(entity);
     }
 
+    // Finds an entity by its identifier.
     public Optional<T> findById(Long id) {
         if (id == null) {
             return Optional.empty();
@@ -61,12 +69,14 @@ public abstract class BaseRepository<T extends BaseEntity> {
                 .findFirst();
     }
 
+    // Returns all entities in identifier order.
     public List<T> findAll() {
         return entityManager
                 .createQuery("select e from " + entityName() + " e order by e.id", entityType())
                 .getResultList();
     }
 
+    // Finds and locks an entity for update.
     public Optional<T> findByIdForUpdate(Long id) {
         if (id == null) return Optional.empty();
         return entityManager.createQuery("select e from " + entityName() + " e where e.id = :id", entityType())
@@ -75,6 +85,7 @@ public abstract class BaseRepository<T extends BaseEntity> {
                 .getResultStream().findFirst();
     }
 
+    // Returns all entities in identifier order.
     public List<T> findAll(int page, int size) {
         if (page < 0) {
             throw new IllegalArgumentException("page must not be negative: " + page);
@@ -89,20 +100,24 @@ public abstract class BaseRepository<T extends BaseEntity> {
                 .getResultList();
     }
 
+    // Returns one page of entities with pagination metadata.
     public PageResult<T> findPage(int page, int size) {
         return PageResult.of(findAll(page, size), page, size, count());
     }
 
+    // Counts entities managed by this repository.
     public long count() {
         return entityManager
                 .createQuery("select count(e) from " + entityName() + " e", Long.class)
                 .getSingleResult();
     }
 
+    // Removes the specified entity.
     public void delete(T entity) {
         entityManager.remove(entity);
     }
 
+    // Removes the specified entity.
     public boolean delete(Long id) {
         return findById(id)
                 .map(entity -> {
@@ -112,6 +127,7 @@ public abstract class BaseRepository<T extends BaseEntity> {
                 .orElse(false);
     }
 
+    // Restores a logically deleted entity by its identifier.
     public Optional<T> restore(Long id) {
         if (id == null) {
             return Optional.empty();
@@ -127,6 +143,7 @@ public abstract class BaseRepository<T extends BaseEntity> {
         return restored == 1 ? findById(id) : Optional.empty();
     }
 
+    // Returns the mapped table name required for restoration.
     private String tableName() {
         Table table = entityType().getAnnotation(Table.class);
         if (table == null || table.name().isBlank()) {
@@ -136,6 +153,7 @@ public abstract class BaseRepository<T extends BaseEntity> {
         return table.name();
     }
 
+    // Finds the first entity whose field matches the supplied value.
     protected Optional<T> findOneBy(String field, Object value) {
         CriteriaBuilder builder = entityManager.getCriteriaBuilder();
         CriteriaQuery<T> query = builder.createQuery(entityType());

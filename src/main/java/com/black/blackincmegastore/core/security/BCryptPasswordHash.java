@@ -16,11 +16,15 @@ import java.security.SecureRandom;
 @ApplicationScoped
 public class BCryptPasswordHash implements PasswordHash {
 
+    // BCrypt version identifier used to create password hashes.
     private static final String VERSION = "2a";
+    // BCrypt work factor used when generating password hashes.
     private static final int COST = 10;
+    // Secure random source used to generate BCrypt salts.
     private static final SecureRandom RANDOM = new SecureRandom();
 
     @Override
+    // Generates a BCrypt hash for the supplied password.
     public String generate(char[] password) {
         byte[] salt = new byte[16];
         RANDOM.nextBytes(salt);
@@ -28,6 +32,7 @@ public class BCryptPasswordHash implements PasswordHash {
     }
 
     @Override
+    // Checks whether the password matches the stored BCrypt hash.
     public boolean verify(char[] password, String hashedPassword) {
         if (hashedPassword == null) {
             return false;

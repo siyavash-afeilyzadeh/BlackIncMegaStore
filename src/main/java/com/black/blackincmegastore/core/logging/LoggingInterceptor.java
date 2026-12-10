@@ -19,6 +19,7 @@ import java.lang.reflect.Method;
 public class LoggingInterceptor {
 
     @AroundInvoke
+    // Logs the result or failure and elapsed time of the intercepted call.
     public Object log(InvocationContext context) throws Exception {
         Method method = context.getMethod();
         Logger log = LoggerFactory.getLogger(method.getDeclaringClass());
@@ -33,6 +34,7 @@ public class LoggingInterceptor {
         }
     }
 
+    // Calculates elapsed time in milliseconds from the supplied start time.
     private long elapsedMillis(long start) {
         return (System.nanoTime() - start) / 1_000_000;
     }

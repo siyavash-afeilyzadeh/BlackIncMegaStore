@@ -6,6 +6,7 @@ package com.black.blackincmegastore.core.exception;
  */
 public class BusinessException extends RuntimeException {
 
+    // Creates a business exception with the specified message.
     public BusinessException(String message) {
         super(message);
     }

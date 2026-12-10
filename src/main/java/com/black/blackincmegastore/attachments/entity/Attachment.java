@@ -25,33 +25,39 @@ import org.hibernate.annotations.SQLRestriction;
 
 public class Attachment extends BaseEntity {
 
-    // Owning entity information
+    // Type of entity that owns this attachment.
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
     private AttachmentOwnerType ownerType;
 
+    // Identifier of the entity that owns this attachment.
     @Column(nullable = false)
     private Long ownerId;
 
-    // Attachment metadata
+    // Human-readable attachment title.
     @Column(nullable = false, length = 100)
     private String title;
 
+    // Original name of the uploaded file.
     @Column(nullable = false)
     private String fileName;
 
+    // Optional description of the attachment.
     @Column(length = 500)
     private String description;
 
+    // Optional keywords used to find the attachment.
     @Column(length = 500)
     private String keywords;
 
-    // Stored file information
+    // MIME type of the stored file.
     @Column(length = 100)
     private String contentType;
 
+    // Size of the stored file in bytes.
     private Long fileSize;
 
+    // Generated name used to locate the file in storage.
     @Column(length = 100)
     private String storedName;
 }

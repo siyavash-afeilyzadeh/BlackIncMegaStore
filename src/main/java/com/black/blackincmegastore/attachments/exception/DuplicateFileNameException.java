@@ -12,6 +12,7 @@ public class DuplicateFileNameException extends BusinessException {
      *
      * @param fileName the duplicated file name
      */
+    // Creates an exception for the specified duplicate file name.
     public DuplicateFileNameException(String fileName) {
         super("This owner already has an attachment with file name '" + fileName + "'");
     }

@@ -12,5 +12,8 @@ import org.mapstruct.ReportingPolicy;
         componentModel = MappingConstants.ComponentModel.JAKARTA_CDI,
         unmappedTargetPolicy = ReportingPolicy.IGNORE
 )
+/**
+ * Provides shared MapStruct configuration for generated mappers.
+ */
 public interface MapStructConfig {
 }

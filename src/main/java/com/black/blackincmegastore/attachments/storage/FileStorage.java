@@ -21,6 +21,7 @@ public class FileStorage {
     /**
      * Initializes storage using the configured or default directory.
      */
+    // Initializes storage using the configured or default directory.
     public FileStorage() {
         this(defaultDirectory());
     }
@@ -30,6 +31,7 @@ public class FileStorage {
      *
      * @param directory file storage directory
      */
+    // Initializes storage with a custom directory.
     public FileStorage(Path directory) {
         this.directory = directory;
     }
@@ -40,6 +42,7 @@ public class FileStorage {
      * @param content uploaded file stream
      * @return generated file name and stored size
      */
+    // Persists a new entity and returns it.
     public StoredFile save(InputStream content) {
         String name = UUID.randomUUID().toString();
         try {
@@ -57,6 +60,7 @@ public class FileStorage {
      * @param name internal stored file name
      * @return file content stream
      */
+    // Opens a previously stored file.
     public InputStream open(String name) {
         try {
             return Files.newInputStream(directory.resolve(name));
@@ -68,6 +72,7 @@ public class FileStorage {
     /**
      * Resolves the storage directory from system configuration.
      */
+    // Resolves the configured file storage directory.
     private static Path defaultDirectory() {
         String configured = System.getProperty("STORE_UPLOAD_DIR", System.getenv("STORE_UPLOAD_DIR"));
 
@@ -81,6 +86,7 @@ public class FileStorage {
     /**
      * Holds the generated file name and its size.
      */
+    // Holds the generated file name and its size.
     public record StoredFile(
             String name, // Internal file name
             long size    // Stored file size in bytes

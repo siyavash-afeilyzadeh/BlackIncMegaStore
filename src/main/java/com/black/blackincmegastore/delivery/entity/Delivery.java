@@ -67,6 +67,7 @@ public class Delivery extends BaseEntity {
      *
      * @throws InvalidDeliveryStatusTransitionException if the delivery is not in PREPARING status
      */
+    // Marks the delivery as sent and records its dispatch time.
     public void send() {
         if (status != DeliveryStatus.PREPARING) {
             throw new InvalidDeliveryStatusTransitionException(
@@ -81,6 +82,7 @@ public class Delivery extends BaseEntity {
      *
      * @throws InvalidDeliveryStatusTransitionException if the delivery is not in SENT status
      */
+    // Confirms delivery completion and records its receipt time.
     public void confirmDelivery() {
         if (status != DeliveryStatus.SENT) {
             throw new InvalidDeliveryStatusTransitionException(

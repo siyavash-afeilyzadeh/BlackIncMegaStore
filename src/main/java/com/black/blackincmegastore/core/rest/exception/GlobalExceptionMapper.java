@@ -21,9 +21,11 @@ import org.slf4j.LoggerFactory;
 @Provider
 public class GlobalExceptionMapper implements ExceptionMapper<Exception> {
 
+    // Logger used to report unexpected request failures.
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionMapper.class);
 
     @Override
+    // Maps a validation exception to a client error response.
     public Response toResponse(Exception exception) {
         if (exception instanceof BusinessException) {
             return ApiResponse.errorResponse(Response.Status.CONFLICT, exception.getMessage(), null);

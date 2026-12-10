@@ -35,6 +35,7 @@ public class CourierServiceImpl implements CourierService {
     @Transactional
     /** {@inheritDoc} */
     @Override
+    // Creates a resource from the validated request.
     public CourierDto create(CourierRequest request) {
         checkEmailIsFree(request, null);
         Courier courier = courierMapper.toEntity(request);
@@ -43,24 +44,28 @@ public class CourierServiceImpl implements CourierService {
 
     /** {@inheritDoc} */
     @Override
+    // Finds an entity by its identifier.
     public Optional<CourierDto> findById(Long id) {
         return courierRepository.findById(id).map(courierMapper::toDto);
     }
 
     /** {@inheritDoc} */
     @Override
+    // Returns all entities in identifier order.
     public List<CourierDto> findAll() {
         return courierMapper.toDtoList(courierRepository.findAll());
     }
 
     /** {@inheritDoc} */
     @Override
+    // Returns all entities in identifier order.
     public PageResult<CourierDto> findAll(int page, int size) {
         return courierRepository.findPage(page, size).map(courierMapper::toDto);
     }
 
     @Transactional
     @Override
+    // Updates the courier and validates its email address.
     public Optional<CourierDto> update(Long id, CourierRequest request) {
         return courierRepository.findById(id)
                 .map(courier -> {
@@ -72,6 +77,7 @@ public class CourierServiceImpl implements CourierService {
 
     @Transactional
     @Override
+    // Deletes a courier when no delivery still references it.
     public Optional<CourierDto> deleteById(Long id) {
         return courierRepository.findById(id)
                 .map(courier -> {
@@ -90,6 +96,7 @@ public class CourierServiceImpl implements CourierService {
      * @param currentId current courier identifier to exclude during updates
      * @throws DuplicateCourierEmailException if another courier uses the email
      */
+    // Ensures another active courier does not use the requested email.
     private void checkEmailIsFree(CourierRequest request, Long currentId) {
         courierRepository.findByEmail(request.email())
                 .filter(existing -> !existing.getId().equals(currentId))

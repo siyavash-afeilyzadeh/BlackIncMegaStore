@@ -14,10 +14,10 @@
             <property name="hibernate.transaction.jta.platform"
                       value="com.black.blackincmegastore.integration.tomee.TomEEJtaPlatform"/>
 
-            <!--            <property name="hibernate.hbm2ddl.auto" value="create-drop"/>-->
-            <!--            <property name="jakarta.persistence.sql-load-script-source" value="META-INF/sql/security.sql"/>-->
-            <!--            <property name="hibernate.hbm2ddl.import_files_sql_extractor"-->
-            <!--                      value="org.hibernate.tool.schema.internal.script.MultiLineSqlScriptExtractor"/>-->
+                        <property name="hibernate.hbm2ddl.auto" value="create-drop"/>
+                        <property name="jakarta.persistence.sql-load-script-source" value="META-INF/sql/security.sql"/>
+                        <property name="hibernate.hbm2ddl.import_files_sql_extractor"
+                                  value="org.hibernate.tool.schema.internal.script.MultiLineSqlScriptExtractor"/>
 
             <property name="hibernate.format_sql" value="true"/>
         </properties>

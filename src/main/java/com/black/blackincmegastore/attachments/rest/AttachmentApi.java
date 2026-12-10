@@ -34,6 +34,7 @@ import java.util.List;
 @Consumes(MediaType.APPLICATION_JSON)
 public class AttachmentApi {
 
+    // Service that handles attachment operations.
     @Inject
     private AttachmentService attachmentService;
 
@@ -46,6 +47,7 @@ public class AttachmentApi {
      */
     @GET
     @PermitAll
+    // Returns all attachments, optionally filtered by owner.
     public List<AttachmentDto> getAttachments(@QueryParam("ownerType") AttachmentOwnerType ownerType,
                                               @QueryParam("ownerId") Long ownerId) {
         if (ownerType == null || ownerId == null) {
@@ -64,6 +66,7 @@ public class AttachmentApi {
     @GET
     @Path("/page")
     @PermitAll
+    // Returns a page of attachments.
     public PageResult<AttachmentDto> getAttachmentsPage(@QueryParam("page") @DefaultValue("0") @Min(0) int page,
                                                         @QueryParam("size") @DefaultValue("10") @Min(1) @Max(100) int size) {
         return attachmentService.findAll(page, size);
@@ -78,6 +81,7 @@ public class AttachmentApi {
     @GET
     @Path("/{id}")
     @PermitAll
+    // Returns an attachment by its identifier.
     public AttachmentDto getAttachment(@PathParam("id") Long id) {
         return attachmentService.findById(id).orElseThrow(() -> notFound(id));
     }
@@ -89,6 +93,7 @@ public class AttachmentApi {
      * @return created attachment response
      */
     @POST
+    // Creates an attachment record from the validated request.
     public Response createAttachment(@NotNull @Valid AttachmentRequest request) {
         return Response
                 .status(Response.Status.CREATED)
@@ -105,6 +110,7 @@ public class AttachmentApi {
      */
     @PUT
     @Path("/{id}")
+    // Updates the attachment with the supplied identifier.
     public AttachmentDto updateAttachment(@PathParam("id") Long id, @NotNull @Valid AttachmentRequest request) {
         return attachmentService.update(id, request).orElseThrow(() -> notFound(id));
     }
@@ -117,6 +123,7 @@ public class AttachmentApi {
      */
     @DELETE
     @Path("/{id}")
+    // Deletes the attachment with the supplied identifier.
     public Response deleteAttachment(@PathParam("id") Long id) {
         attachmentService.deleteById(id).orElseThrow(() -> notFound(id));
         return Response.noContent().build();
@@ -134,6 +141,7 @@ public class AttachmentApi {
     @Path("/{id}/content")
     @Consumes(MediaType.WILDCARD)
     @RolesAllowed("attachment:file")
+    // Stores file content for the specified attachment.
     public AttachmentDto uploadContent(@PathParam("id") Long id,
                                        @HeaderParam(HttpHeaders.CONTENT_TYPE) String contentType,
                                        InputStream content) {
@@ -151,6 +159,7 @@ public class AttachmentApi {
     @Path("/{id}/content")
     @Produces(MediaType.WILDCARD)
     @RolesAllowed("attachment:file")
+    // Builds a download response for the stored attachment content.
     public Response downloadContent(@PathParam("id") Long id) {
         AttachmentContent content = attachmentService.findContent(id)
                 .orElseThrow(() -> new NotFoundException("Attachment " + id + " has no file"));

@@ -29,6 +29,7 @@ public class CourierApi {
 
     /** Lists all active couriers. */
     @GET
+    // Returns all entities in identifier order.
     public List<CourierDto> findAll() {
         return service.findAll();
     }
@@ -36,6 +37,7 @@ public class CourierApi {
     /** Returns a page of active couriers. */
     @GET
     @Path("/page")
+    // Returns one page of entities with pagination metadata.
     public PageResult<CourierDto> findPage(@QueryParam("page") @DefaultValue("0") @Min(0) int page,
                                           @QueryParam("size") @DefaultValue("10") @Min(1) @Max(100) int size) {
         return service.findAll(page, size);
@@ -44,12 +46,14 @@ public class CourierApi {
     /** Returns one courier by its identifier. */
     @GET
     @Path("/{id}")
+    // Finds an entity by its identifier.
     public CourierDto findById(@PathParam("id") @Positive Long id) {
         return service.findById(id).orElseThrow(() -> notFound(id));
     }
 
     /** Creates a courier and returns HTTP 201 with its representation. */
     @POST
+    // Creates a resource from the validated request.
     public Response create(@NotNull @Valid CourierRequest request) {
         return Response.status(Response.Status.CREATED).entity(service.create(request)).build();
     }
@@ -57,6 +61,7 @@ public class CourierApi {
     /** Updates an existing courier. */
     @PUT
     @Path("/{id}")
+    // Merges entity changes into the persistence context.
     public CourierDto update(@PathParam("id") @Positive Long id, @NotNull @Valid CourierRequest request) {
         return service.update(id, request).orElseThrow(() -> notFound(id));
     }
@@ -64,12 +69,14 @@ public class CourierApi {
     /** Deletes an existing courier and returns HTTP 204. */
     @DELETE
     @Path("/{id}")
+    // Removes the specified entity.
     public Response delete(@PathParam("id") @Positive Long id) {
         service.deleteById(id).orElseThrow(() -> notFound(id));
         return Response.noContent().build();
     }
 
     /** Creates the standard HTTP 404 exception for a missing courier. */
+    // Creates a not-found exception for the specified identifier.
     private NotFoundException notFound(Long id) {
         return new NotFoundException("Courier " + id + " not found");
     }

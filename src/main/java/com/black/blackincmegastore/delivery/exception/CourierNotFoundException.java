@@ -9,6 +9,7 @@ public class CourierNotFoundException extends NotFoundException {
      *
      * @param message identifier that could not be resolved
      */
+    // Creates an exception for the missing courier identifier.
     public CourierNotFoundException(Long message) {
         super("Courier with id " + message + " does not exist");
     }

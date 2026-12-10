@@ -14,6 +14,7 @@ public class EntityManagerProducer {
     /**
      * Produces an EntityManager associated with the storePU persistence unit.
      */
+    // Persistence context used to execute database operations.
     @Produces
     @PersistenceContext(unitName = "storePU")
     private EntityManager entityManager;

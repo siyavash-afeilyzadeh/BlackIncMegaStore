@@ -18,10 +18,12 @@ import java.util.List;
 public class ConstraintViolationExceptionMapper implements ExceptionMapper<ConstraintViolationException> {
 
     @Override
+    // Maps a validation exception to a client error response.
     public Response toResponse(ConstraintViolationException exception) {
         return ApiResponse.errorResponse(Response.Status.BAD_REQUEST, "Validation failed", details(exception));
     }
 
+    // Extracts and sorts field-level validation messages.
     private List<String> details(ConstraintViolationException exception) {
         return exception.getConstraintViolations().stream()
                 .map(violation -> fieldName(violation) + ": " + violation.getMessage())
@@ -29,6 +31,7 @@ public class ConstraintViolationExceptionMapper implements ExceptionMapper<Const
                 .toList();
     }
 
+    // Returns the final property name in a validation path.
     private String fieldName(ConstraintViolation<?> violation) {
         String name = null;
         for (Path.Node node : violation.getPropertyPath()) {

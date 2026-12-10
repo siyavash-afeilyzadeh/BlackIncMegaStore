@@ -18,6 +18,7 @@ public class AttachmentRepository extends BaseRepository<Attachment> {
     /**
      * Creates an attachment repository instance.
      */
+    // Creates the repository for container-managed persistence.
     public AttachmentRepository() {
     }
 
@@ -26,6 +27,7 @@ public class AttachmentRepository extends BaseRepository<Attachment> {
      *
      * @param entityManager the persistence context
      */
+    // Creates a repository with the supplied persistence context.
     public AttachmentRepository(EntityManager entityManager) {
         super(entityManager);
     }
@@ -34,6 +36,7 @@ public class AttachmentRepository extends BaseRepository<Attachment> {
      * Returns the entity type managed by this repository.
      */
     @Override
+    // Returns the entity class managed by this repository.
     protected Class<Attachment> entityType() {
         return Attachment.class;
     }
@@ -45,6 +48,7 @@ public class AttachmentRepository extends BaseRepository<Attachment> {
      * @param ownerId   the owning entity identifier
      * @return matching attachments
      */
+    // Returns attachments belonging to the specified owner.
     public List<Attachment> findByOwner(AttachmentOwnerType ownerType, Long ownerId) {
         return entityManager
                 .createQuery("select a from Attachment a"
@@ -63,6 +67,7 @@ public class AttachmentRepository extends BaseRepository<Attachment> {
      * @param fileName  the original file name
      * @return the matching attachment, if found
      */
+    // Finds an attachment by owner and original file name.
     public Optional<Attachment> findByOwnerAndFileName(AttachmentOwnerType ownerType, Long ownerId, String fileName) {
         return entityManager
                 .createQuery("select a from Attachment a"

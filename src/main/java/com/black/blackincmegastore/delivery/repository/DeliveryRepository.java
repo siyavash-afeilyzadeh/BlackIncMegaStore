@@ -15,6 +15,7 @@ import java.util.Optional;
 public class DeliveryRepository extends BaseRepository<Delivery> {
 
     /** Creates the repository for container-managed entity-manager injection. */
+    // Creates the repository for container-managed persistence.
     public DeliveryRepository() {
 
     }
@@ -24,23 +25,27 @@ public class DeliveryRepository extends BaseRepository<Delivery> {
      *
      * @param entityManager persistence context used by this repository
      */
+    // Creates a repository with the supplied persistence context.
     public DeliveryRepository(EntityManager entityManager) {
         super(entityManager);
     }
 
     /** Returns the entity type managed by this repository. */
     @Override
+    // Returns the entity class managed by this repository.
     protected Class<Delivery> entityType() {
         return Delivery.class;
     }
 
     /** Finds the associated order identifier without loading the complete order. */
+    // Finds the associated order identifier without loading the complete order.
     public Optional<Long> findOrderId(Long id) {
         return entityManager.createQuery("select delivery.order.id from Delivery delivery where delivery.id = :id", Long.class)
                 .setParameter("id", id).getResultStream().findFirst();
     }
 
     /** Finds an active delivery by its tracking number. */
+    // Finds an active delivery by its tracking number.
     public Optional<Delivery> findByTrackingNumber(String trackingNumber) {
         return entityManager
                 .createQuery("select d from Delivery d where d.trackingNumber =:trackingNumber", Delivery.class)
@@ -50,6 +55,7 @@ public class DeliveryRepository extends BaseRepository<Delivery> {
     }
 
     /** Lists active deliveries assigned to a courier in identifier order. */
+    // Finds deliveries assigned to the specified courier.
     public List<Delivery> findByCourier(Long courierId) {
         return entityManager
                 .createQuery("select d from Delivery d where d.courier.id=:courierId order by d.id", Delivery.class)
@@ -62,6 +68,7 @@ public class DeliveryRepository extends BaseRepository<Delivery> {
      *
      * @throws IllegalArgumentException if the page or size is invalid
      */
+    // Returns a page of deliveries assigned to the specified courier.
     public PageResult<Delivery> findPageByCourier(Long courierId, int page, int size) {
         if (page < 0) {
             throw new IllegalArgumentException("page must not be negative: " + page);
@@ -83,6 +90,7 @@ public class DeliveryRepository extends BaseRepository<Delivery> {
     }
 
     /** Counts every delivery reference, including soft-deleted deliveries. */
+    // Counts delivery references for the specified courier.
     public long countAllByCourier(Long courierId) {
         return ((Number) entityManager
                 .createNativeQuery("select count(*) from deliveries where courier_id = :courierId")
@@ -92,6 +100,7 @@ public class DeliveryRepository extends BaseRepository<Delivery> {
     }
 
     /** Flushes pending changes so database uniqueness violations can be mapped to a conflict. */
+    // Flushes pending persistence changes to the database.
     public void flush() {
         entityManager.flush();
     }

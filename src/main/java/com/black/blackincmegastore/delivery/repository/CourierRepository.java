@@ -11,6 +11,7 @@ import java.util.Optional;
 @ApplicationScoped
 public class CourierRepository extends BaseRepository<Courier> {
     /** Creates the repository for container-managed entity-manager injection. */
+    // Creates the repository for container-managed persistence.
     public CourierRepository() {
 
     }
@@ -20,17 +21,20 @@ public class CourierRepository extends BaseRepository<Courier> {
      *
      * @param entityManager persistence context used by this repository
      */
+    // Creates a repository with the supplied persistence context.
     public CourierRepository(EntityManager entityManager) {
         super(entityManager);
     }
 
     /** Returns the entity type managed by this repository. */
     @Override
+    // Returns the entity class managed by this repository.
     protected Class<Courier> entityType() {
         return Courier.class;
     }
 
     /** Finds an active courier by email address. */
+    // Finds a courier by email address.
     public Optional<Courier> findByEmail(String email) {
         return entityManager
                 .createQuery("select c from Courier c where c.email =:email", Courier.class)

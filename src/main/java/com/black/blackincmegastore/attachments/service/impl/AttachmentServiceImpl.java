@@ -27,12 +27,15 @@ import java.util.Optional;
 @Loggable
 public class AttachmentServiceImpl implements AttachmentService {
 
+    // Repository used to persist and query attachments.
     @Inject
     private AttachmentRepository repository;
 
+    // Mapper used to convert attachments to and from DTOs.
     @Inject
     private AttachmentMapper mapper;
 
+    // Component that stores and opens attachment files.
     @Inject
     private FileStorage fileStorage;
 
@@ -44,6 +47,7 @@ public class AttachmentServiceImpl implements AttachmentService {
      */
     @Transactional
     @Override
+    // Creates a resource from the validated request.
     public AttachmentDto create(AttachmentRequest request) {
         checkFileNameIsFree(request, null);
         Attachment attachment = mapper.toEntity(request);
@@ -57,6 +61,7 @@ public class AttachmentServiceImpl implements AttachmentService {
      * @return attachment details, if found
      */
     @Override
+    // Finds an entity by its identifier.
     public Optional<AttachmentDto> findById(Long id) {
         return repository.findById(id).map(mapper::toDto);
     }
@@ -65,6 +70,7 @@ public class AttachmentServiceImpl implements AttachmentService {
      * Returns all attachments.
      */
     @Override
+    // Returns all entities in identifier order.
     public List<AttachmentDto> findAll() {
         return mapper.toDtoList(repository.findAll());
     }
@@ -77,6 +83,7 @@ public class AttachmentServiceImpl implements AttachmentService {
      * @return paginated attachment results
      */
     @Override
+    // Returns all entities in identifier order.
     public PageResult<AttachmentDto> findAll(int page, int size) {
         return repository.findPage(page, size).map(mapper::toDto);
     }
@@ -89,6 +96,7 @@ public class AttachmentServiceImpl implements AttachmentService {
      * @return matching attachments
      */
     @Override
+    // Returns attachments belonging to the specified owner.
     public List<AttachmentDto> findByOwner(AttachmentOwnerType ownerType, Long ownerId) {
         return mapper.toDtoList(repository.findByOwner(ownerType, ownerId));
     }
@@ -102,6 +110,7 @@ public class AttachmentServiceImpl implements AttachmentService {
      */
     @Transactional
     @Override
+    // Merges entity changes into the persistence context.
     public Optional<AttachmentDto> update(Long id, AttachmentRequest request) {
         return repository.findById(id)
                 .map(attachment -> {
@@ -120,6 +129,7 @@ public class AttachmentServiceImpl implements AttachmentService {
      */
     @Transactional
     @Override
+    // Deletes a resource by its identifier.
     public Optional<AttachmentDto> deleteById(Long id) {
         return repository.findById(id)
                 .map(attachment -> {
@@ -138,6 +148,7 @@ public class AttachmentServiceImpl implements AttachmentService {
      */
     @Transactional
     @Override
+    // Stores file content for the specified attachment.
     public Optional<AttachmentDto> uploadContent(Long id, InputStream content, String contentType) {
         return repository.findById(id)
                 .map(attachment -> {
@@ -156,6 +167,7 @@ public class AttachmentServiceImpl implements AttachmentService {
      * @return attachment content, if available
      */
     @Override
+    // Finds the stored content for an attachment.
     public Optional<AttachmentContent> findContent(Long id) {
         return repository.findById(id)
                 .filter(attachment -> attachment.getStoredName() != null)

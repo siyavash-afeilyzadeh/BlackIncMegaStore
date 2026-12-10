@@ -266,6 +266,7 @@
                 <configuration>
                     <release>${maven.compiler.release}</release>
                     <parameters>${maven.compiler.parameters}</parameters>
+                    <proc>full</proc>
 
                     <annotationProcessorPaths>
                         <path>

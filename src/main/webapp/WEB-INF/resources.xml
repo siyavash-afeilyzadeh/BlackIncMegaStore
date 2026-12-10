@@ -5,7 +5,7 @@
     <Resource id="PostgresDS" type="DataSource">
 
         <!-- DataSource Implementation -->
-        DataSourceCreator = com.black.integration.tomee.HikariDataSourceCreator
+        DataSourceCreator = com.black.blackincmegastore.integration.tomee.HikariDataSourceCreator
 
         <!-- Transaction Management -->
         JtaManaged = true
@@ -29,7 +29,7 @@
     <Resource id="PostgresNonJtaDS" type="DataSource">
 
         <!-- DataSource Implementation -->
-        DataSourceCreator = com.mftplus.mftonlinestoreee.integration.tomee.HikariDataSourceCreator
+        DataSourceCreator = com.black.blackincmegastore.integration.tomee.HikariDataSourceCreator
 
         <!-- Transaction Management -->
         JtaManaged = false

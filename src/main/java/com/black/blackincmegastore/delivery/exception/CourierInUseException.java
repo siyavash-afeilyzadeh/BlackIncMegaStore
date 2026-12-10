@@ -12,6 +12,7 @@ public class CourierInUseException extends BusinessException {
      *
      * @param courierId the identifier of the courier in use
      */
+    // Creates an exception for a courier that is still referenced by deliveries.
     public CourierInUseException(Long courierId) {
         super("Courier with id " + courierId + " is assigned to a delivery and cannot be deleted");
     }
