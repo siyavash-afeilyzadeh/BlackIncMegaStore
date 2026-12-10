@@ -18,6 +18,9 @@ import jakarta.ws.rs.core.Response;
 
 import java.util.List;
 
+/**
+ * Exposes inventory item operations and low-stock queries through the REST API.
+ */
 @RequestScoped
 @Path("/inventory-items")
 @RolesAllowed("admin")
@@ -26,11 +29,13 @@ import java.util.List;
 public class InventoryItemApi {
 
     @Inject
+    // Handles stock item queries for this resource.
     private InventoryItemService inventoryItemService;
 
 
     @GET
     @PermitAll
+    // Verifies the inventory exists, then returns its stock items.
     public List<InventoryItemDto> getInventoryItems() {
         return inventoryItemService.findAll();
     }
@@ -39,6 +44,7 @@ public class InventoryItemApi {
     @GET
     @Path("/low-stock")
     @PermitAll
+    // Returns stock entries whose quantity is below their minimum threshold.
     public List<InventoryItemDto> getLowStock() {
         return inventoryItemService.findLowStock();
     }
@@ -47,6 +53,7 @@ public class InventoryItemApi {
     @GET
     @Path("/page")
     @PermitAll
+    // Returns the get inventory items page result.
     public PageResult<InventoryItemDto> getInventoryItemsPage(
             @QueryParam("page")
             @DefaultValue("0")
@@ -64,6 +71,7 @@ public class InventoryItemApi {
     @GET
     @Path("/{id}")
     @PermitAll
+    // Returns the stock entry with the requested identifier or responds with HTTP 404.
     public InventoryItemDto getInventoryItem(
             @PathParam("id") Long id) {
 
@@ -73,6 +81,7 @@ public class InventoryItemApi {
 
 
     @POST
+    // Creates a zero-quantity stock entry and returns HTTP 201.
     public Response createInventoryItem(
             @NotNull @Valid InventoryItemRequest request) {
 
@@ -85,6 +94,7 @@ public class InventoryItemApi {
 
     @PUT
     @Path("/{id}")
+    // Updates stock metadata without changing its inventory, product, or quantity.
     public InventoryItemDto updateInventoryItem(
             @PathParam("id") Long id,
             @NotNull @Valid InventoryItemRequest request) {
@@ -96,6 +106,7 @@ public class InventoryItemApi {
 
     @DELETE
     @Path("/{id}")
+    // Deletes a stock entry only when it has zero quantity and no ledger history.
     public Response deleteInventoryItem(
             @PathParam("id") Long id) {
 
@@ -106,6 +117,7 @@ public class InventoryItemApi {
     }
 
 
+    // Creates the HTTP 404 exception used when an inventory is missing.
     private NotFoundException notFound(Long id) {
         return new NotFoundException(
                 "Inventory item " + id + " not found");

@@ -15,6 +15,9 @@ import jakarta.ws.rs.core.Response;
 
 import java.util.List;
 
+/**
+ * Exposes inventory transaction history and registration through the REST API.
+ */
 @RequestScoped
 @Path("/inventory-items/{itemId}/transactions")
 @RolesAllowed("admin")
@@ -23,11 +26,13 @@ import java.util.List;
 public class InventoryTransactionApi {
 
     @Inject
+    // Handles transaction history and stock movement registration.
     private InventoryTransactionService inventoryTransactionService;
 
 
     @GET
     @PermitAll
+    // Returns the ledger history for the requested stock item.
     public List<InventoryTransactionDto> getTransactions(
             @PathParam("itemId") Long itemId) {
 
@@ -36,6 +41,7 @@ public class InventoryTransactionApi {
 
 
     @POST
+    // Applies the requested stock movement and records it in the ledger.
     public Response registerTransaction(
             @PathParam("itemId") Long itemId,
             @NotNull @Valid InventoryTransactionRequest request) {
@@ -52,6 +58,7 @@ public class InventoryTransactionApi {
     }
 
 
+    // Creates the HTTP 404 exception used when an inventory is missing.
     private NotFoundException notFound(Long itemId) {
         return new NotFoundException(
                 "Inventory item " + itemId + " not found");

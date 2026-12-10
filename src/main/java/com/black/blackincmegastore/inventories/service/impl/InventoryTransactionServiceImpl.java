@@ -20,21 +20,28 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+/**
+ * Implements inventory ledger queries and transactional stock updates.
+ */
 @ApplicationScoped
 @Loggable
 public class InventoryTransactionServiceImpl implements InventoryTransactionService {
 
     @Inject
+    // Persists stock data and performs inventory item queries.
     private InventoryTransactionRepository repository;
 
     @Inject
+    // Locks and updates inventory items affected by stock movements.
     private InventoryItemRepository inventoryItemRepository;
 
     @Inject
+    // Converts entities and requests to DTOs.
     private InventoryTransactionMapper mapper;
 
     @Transactional
     @Override
+    // Returns all ledger entries associated with the stock item.
     public List<InventoryTransactionDto> findByItem(Long itemId) {
 
         return repository.findByItem(itemId)
@@ -45,6 +52,7 @@ public class InventoryTransactionServiceImpl implements InventoryTransactionServ
 
     @Transactional
     @Override
+    // Validates and performs the register operation.
     public Optional<InventoryTransactionDto> register(
             Long itemId,
             InventoryTransactionRequest request
@@ -73,6 +81,7 @@ public class InventoryTransactionServiceImpl implements InventoryTransactionServ
         return Optional.of(mapper.toDto(transaction));
     }
 
+    // Validates the movement quantity and applies its signed effect to the item balance.
     private void applyQuantity(
             InventoryItem item,
             InventoryTransactionRequest request

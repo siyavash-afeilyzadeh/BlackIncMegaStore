@@ -22,13 +22,18 @@ import org.hibernate.annotations.SQLRestriction;
 @Setter
 @SuperBuilder
 
+/**
+ * Represents a storage location with a unique name and physical location.
+ */
 public class Inventory extends BaseEntity {
 
     @Column(name = "name", nullable = false, length = 60)
+    // The unique display name of this inventory.
     private String name;
 
 
     @Column(name = "location", nullable = false, length = 60)
+    // The physical or logical location of this inventory.
     private String location;
 
 }

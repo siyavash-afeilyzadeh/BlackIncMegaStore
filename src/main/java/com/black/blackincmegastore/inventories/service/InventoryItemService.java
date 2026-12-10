@@ -6,6 +6,9 @@ import com.black.blackincmegastore.inventories.dto.InventoryItemRequest;
 
 import java.util.List;
 
+/**
+ * Defines operations for managing inventory items and stock queries.
+ */
 public interface InventoryItemService extends BaseService<InventoryItemRequest,InventoryItemDto> {
 
     List<InventoryItemDto> findByInventory(Long inventoryId);

@@ -9,6 +9,9 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
+/**
+ * Maps inventory transaction entities and requests to their DTO representation.
+ */
 @Mapper(config = MapStructConfig.class)
 public interface InventoryTransactionMapper extends
         BaseMapper<InventoryTransaction,
