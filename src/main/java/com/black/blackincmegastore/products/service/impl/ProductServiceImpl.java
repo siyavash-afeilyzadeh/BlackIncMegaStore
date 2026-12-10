@@ -17,20 +17,27 @@ import jakarta.transaction.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+/**
+ * Implements product management and category assignment.
+ */
 
 @ApplicationScoped
 public class ProductServiceImpl implements ProductService {
+    // Repository used to persist and query products.
     @Inject
     private ProductRepository repository;
 
+    // Repository used to resolve product categories.
     @Inject
     private ProductCategoryRepository categoryRepository;
 
+    // Mapper used to convert products to and from DTOs.
     @Inject
     private ProductMapper mapper;
 
     @Transactional
     @Override
+    // Creates a product after checking its name and category.
     public ProductDto create(ProductRequest request) {
 
         checkNameIsFree(request, null);
@@ -46,6 +53,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Transactional
     @Override
+    // Looks up a product by its identifier.
     public Optional<ProductDto> findById(Long id) {
         return repository.findById(id).map(mapper::toDto);
     }
@@ -53,12 +61,14 @@ public class ProductServiceImpl implements ProductService {
 
     @Transactional
     @Override
+    // Returns all active products.
     public List<ProductDto> findAll() {
         return mapper.toDtoList(repository.findAll());
     }
 
     @Transactional
     @Override
+    // Returns products assigned to the specified category.
     public List<ProductDto> findByCategory(Long categoryId) {
         return mapper.toDtoList(repository.findByCategory(categoryId));
     }
@@ -66,6 +76,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Transactional
     @Override
+    // Returns all active products.
     public PageResult<ProductDto> findAll(int page, int size) {
         return repository.findPage(page, size)
                 .map(mapper::toDto);
@@ -74,6 +85,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Transactional
     @Override
+    // Updates a product after checking its name and category.
     public Optional<ProductDto> update(Long id, ProductRequest request) {
 
         return repository.findById(id)
@@ -93,6 +105,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Transactional
     @Override
+    // Deletes the product with the specified identifier.
     public Optional<ProductDto> deleteById(Long id) {
         return repository.findById(id)
                 .map( product -> {
@@ -100,6 +113,7 @@ public class ProductServiceImpl implements ProductService {
                     return mapper.toDto(product);
                 });
     }
+    // Loads an active category or raises a category-not-found error.
     private ProductCategory loadCategory(Long categoryId) {
         return categoryRepository.findById(categoryId)
                 .orElseThrow(() ->
@@ -107,6 +121,7 @@ public class ProductServiceImpl implements ProductService {
                 );
     }
 
+    // Ensures no other active product uses the requested name.
     private void checkNameIsFree(ProductRequest request, Long currentId) {
 
         repository.findByName(request.name())

@@ -8,6 +8,9 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLRestriction;
+/**
+ * Represents a product category that may have a parent category.
+ */
 
 
 @Entity
@@ -22,17 +25,21 @@ import org.hibernate.annotations.SQLRestriction;
 
 public class ProductCategory extends BaseEntity{
 
+    // Product category title.
     @Column(name = "productCategory_title", nullable = false, length = 30)
     private String title;
 
 
+    // Optional category description.
     @Column(name = "productCategory_description", length = 200)
     private String description;
 
+    // Whether the category is active.
     @Column(name = "is_active")
     private Boolean isActive;
 
 
+    // Parent category in the category hierarchy.
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "parent_category_id")
     private ProductCategory parentCategory;

@@ -1,3 +1,4 @@
+
 package com.black.blackincmegastore.products.service.impl;
 
 import com.black.blackincmegastore.core.dto.PageResult;
@@ -16,22 +17,32 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+/**
+ * Implements product category management and hierarchy validation.
+ */
 
 @ApplicationScoped
 public class ProductCategoryServiceImpl implements ProductCategoryService {
+
+    // Repository used to persist and query product categories.
     @Inject
     private ProductCategoryRepository repository;
 
+    // Repository used to query products by category.
     @Inject
     private ProductRepository productRepository;
 
+    // Mapper used to convert product categories to and from DTOs.
     @Inject
     private ProductCategoryMapper mapper;
 
     @Transactional
     @Override
+    // Creates a category after checking its title and parent.
     public ProductCategoryDto create(ProductCategoryRequest request) {
 
         checkTitleIsFree(request, null);
@@ -46,33 +57,36 @@ public class ProductCategoryServiceImpl implements ProductCategoryService {
 
     @Transactional
     @Override
+    // Looks up a category by its identifier.
     public Optional<ProductCategoryDto> findById(Long id) {
         return repository.findById(id).map(mapper::toDto);
     }
 
     @Transactional
     @Override
+    // Returns all active product categories.
     public List<ProductCategoryDto> findAll() {
         return mapper.toDtoList(repository.findAll());
     }
 
     @Transactional
     @Override
+    // Returns the direct child categories of the specified parent.
     public List<ProductCategoryDto> findSubCategories(Long parentId) {
         return mapper.toDtoList(repository.findSubCategories(parentId));
     }
 
     @Transactional
     @Override
+    // Returns a page of active product categories.
     public PageResult<ProductCategoryDto> findAll(int page, int size) {
         return repository.findPage(page, size)
                 .map(mapper::toDto);
     }
 
-
-
     @Transactional
     @Override
+    // Updates a category after validating its title and parent.
     public Optional<ProductCategoryDto> update(
             Long id,
             ProductCategoryRequest request
@@ -95,6 +109,7 @@ public class ProductCategoryServiceImpl implements ProductCategoryService {
 
     @Transactional
     @Override
+    // Deletes the category when it is not in use.
     public Optional<ProductCategoryDto> deleteById(Long id) {
         return repository.findById(id)
                 .map(productCategory -> {
@@ -106,29 +121,76 @@ public class ProductCategoryServiceImpl implements ProductCategoryService {
                     return mapper.toDto(productCategory);
                 });
     }
-    private void checkTitleIsFree(ProductCategoryRequest request, Long currentId) {
+
+    // Ensures no other active category uses the requested title.
+    private void checkTitleIsFree(
+            ProductCategoryRequest request,
+            Long currentId
+    ) {
         repository.findByTitle(request.title())
                 .ifPresent(productCategory -> {
-                    if (currentId == null || !productCategory.getId().equals(currentId)) {
-                        throw new DuplicateCategoryTitleException(request.title());
+
+                    if (currentId == null ||
+                            !productCategory.getId().equals(currentId)) {
+
+                        throw new DuplicateCategoryTitleException(
+                                request.title()
+                        );
                     }
                 });
     }
-    private ProductCategory loadParent(Long parentId, Long currentId) {
+
+    // Loads and validates the requested parent category.
+    private ProductCategory loadParent(
+            Long parentId,
+            Long currentId
+    ) {
         if (parentId == null) {
             return null;
         }
 
         if (currentId != null && parentId.equals(currentId)) {
-            throw new InvalidParentCategoryException(String.valueOf(parentId));
+            throw new InvalidParentCategoryException(
+                    String.valueOf(parentId)
+            );
         }
 
-        return repository.findById(parentId)
+        ProductCategory parent = repository.findById(parentId)
                 .orElseThrow(() ->
                         new CategoryNotFoundException("Category " + parentId)
                 );
+
+        if (currentId != null) {
+
+            Set<Long> visited = new HashSet<>();
+            ProductCategory ancestor = parent;
+
+            while (ancestor != null) {
+
+                Long ancestorId = ancestor.getId();
+
+                if (currentId.equals(ancestorId)) {
+                    throw new InvalidParentCategoryException(
+                            String.valueOf(parentId)
+                    );
+                }
+
+                if (!visited.add(ancestorId)) {
+                    throw new InvalidParentCategoryException(
+                            String.valueOf(parentId)
+                    );
+                }
+
+                ancestor = ancestor.getParentCategory();
+            }
+        }
+
+        return parent;
     }
+
+    // Rejects category deletion while products or child categories remain.
     private void checkNotInUse(Long id) {
+
         long productCount = productRepository.countByCategory(id);
         long subCategoryCount = repository.countSubCategories(id);
 
