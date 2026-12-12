@@ -1,0 +1,7 @@
+<div class="app-language">
+    <label for="app-language-select" data-i18n="language.label">Language</label>
+    <select id="app-language-select" name="language" autocomplete="language">
+        <option value="en" data-i18n="language.english">English</option>
+        <option value="fa" data-i18n="language.persian">فارسی</option>
+    </select>
+</div>

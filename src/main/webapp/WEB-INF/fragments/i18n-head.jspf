@@ -1,0 +1,21 @@
+<script>
+    (function () {
+        const supportedLanguages = ['en', 'fa'];
+        let language = 'en';
+        try {
+            const stored = window.localStorage.getItem('blackinc-language');
+            if (supportedLanguages.includes(stored)) language = stored;
+            else if (stored !== null) window.localStorage.removeItem('blackinc-language');
+        } catch (_) {
+            language = 'en';
+        }
+        const root = document.documentElement;
+        root.lang = language;
+        root.dir = language === 'fa' ? 'rtl' : 'ltr';
+        root.dataset.i18nPending = 'true';
+    }());
+</script>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/i18n.css">
+<script src="${pageContext.request.contextPath}/assets/js/i18n.js" defer></script>
+<script src="${pageContext.request.contextPath}/assets/js/translations/en.js" defer></script>
+<script src="${pageContext.request.contextPath}/assets/js/translations/fa.js" defer></script>

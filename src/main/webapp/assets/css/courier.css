@@ -1,0 +1,27 @@
+﻿.courier-page .courier-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: var(--space-4); margin-block: var(--space-4); }
+.courier-page .courier-form label { display: grid; gap: 0.4rem; min-width: 0; color: var(--color-label); font-size: var(--font-size-sm); font-weight: 550; }
+.courier-page .courier-form input, .courier-page .courier-form select, .courier-page .toolbar select { width: 100%; min-width: 0; padding: 0.67rem 0.8rem; border: 1px solid var(--color-input-border); border-radius: var(--radius-control); color: var(--color-ink); background: var(--color-surface); font: inherit; }
+.courier-page .courier-form :is(input, select):focus-visible, .courier-page .toolbar select:focus-visible { border-color: var(--color-primary); outline: 0; box-shadow: var(--focus-ring); }
+.courier-page .courier-form :is(input, select):user-invalid { border-color: var(--color-danger); }
+.courier-page .courier-form .app-button { justify-self: start; }
+.courier-page .courier-form button.secondary, .courier-page .toolbar .secondary, .courier-page .pagination .secondary { border-color: var(--color-border); color: var(--color-secondary-text); background: var(--color-surface); }
+.courier-page .courier-form button.secondary:hover, .courier-page .toolbar .secondary:hover, .courier-page .pagination .secondary:hover { color: var(--color-ink); background: var(--color-hover-surface); }
+.courier-page .message { min-height: 1.25rem; }
+.courier-page .message.success { display: block; border-color: var(--color-success-border); color: var(--color-success-ink); background: var(--color-success-bg); }
+.courier-page .message.error { display: block; border-color: var(--color-error-border); color: var(--color-error-ink); background: var(--color-error-bg); }
+.courier-page .toolbar { margin-block: var(--space-3) var(--space-4); }
+.courier-page .toolbar label { display: grid; width: min(24rem, 100%); gap: 0.4rem; color: var(--color-label); font-size: var(--font-size-sm); font-weight: 550; }
+.courier-page .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.courier-page .actions .app-button { min-height: 2.2rem; padding: 0.45rem 0.65rem; font-size: 0.78rem; }
+.courier-page .actions .app-button.danger { border-color: transparent; color: var(--color-on-primary); background: var(--color-danger); }
+.courier-page .actions .app-button.secondary { border-color: var(--color-border); color: var(--color-secondary-text); background: var(--color-surface); }
+.courier-page .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-block-start: var(--space-4); }
+.courier-page .pagination span { margin-inline-end: auto; color: var(--color-muted); font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; }
+.courier-page .status { display: inline-flex; align-items: center; border-radius: var(--radius-pill); padding: 0.25rem 0.65rem; color: var(--color-primary); background: var(--color-primary-soft); font-size: var(--font-size-xs); font-weight: 650; }
+@media (max-width: 760px) {
+    .courier-page .courier-form { grid-template-columns: minmax(0, 1fr); }
+    .courier-page .courier-form label { width: 100%; }
+    .courier-page .courier-form input, .courier-page .courier-form select { min-width: 0; }
+    .courier-page .courier-form .app-button { width: 100%; }
+    .courier-page .pagination [data-page-summary] { flex: 1 0 100%; }
+}

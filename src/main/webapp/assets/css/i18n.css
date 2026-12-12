@@ -1,0 +1,7 @@
+﻿.app-language { display: flex; align-items: center; gap: 0.55rem; color: var(--color-muted); }
+.app-language label { font-size: var(--font-size-xs, 0.75rem); font-weight: 650; }
+.app-language select { min-width: 8.5rem; max-width: 100%; padding-block: 0.55rem; padding-inline: 0.75rem; border: 1px solid var(--color-border); border-radius: var(--radius-control); color: var(--color-ink); background: var(--color-surface); font: inherit; font-size: var(--font-size-sm); cursor: pointer; }
+.app-language select:focus-visible { outline: 0; box-shadow: var(--focus-ring); }
+html:lang(fa) { font-family: Vazirmatn, Inter, "Segoe UI", sans-serif; }
+html:lang(fa) :is(input, select, button, textarea) { font-family: inherit; }
+@media (max-width: 480px) { .app-language { width: 100%; justify-content: space-between; } }

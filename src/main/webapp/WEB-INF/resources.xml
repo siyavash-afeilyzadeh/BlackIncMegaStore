@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
 
+    <!--
+        NOTE: The connection values below (JdbcUrl, UserName, Password) are PLACEHOLDERS only.
+        The real values are read from the .env file (or environment variables / -D options)
+        by EnvConfig and applied by HikariDataSourceCreator when the pool is created.
+        The same creator also creates the target database if it does not exist yet.
+        To change the database, edit STORE_DB_URL, STORE_DB_USER and STORE_DB_PASSWORD
+        in .env instead of editing this file.
+    -->
+
     <!-- JTA Managed DataSource -->
     <Resource id="PostgresDS" type="DataSource">
 
@@ -10,11 +19,11 @@
         <!-- Transaction Management -->
         JtaManaged = true
 
-        <!-- Database Connection -->
+        <!-- Database Connection (placeholders, overridden by HikariDataSourceCreator) -->
         JdbcDriver = org.postgresql.Driver
-        JdbcUrl = ${STORE_DB_URL}
-        UserName = ${STORE_DB_USER}
-        Password = ${STORE_DB_PASSWORD}
+        JdbcUrl = jdbc:postgresql://localhost/overridden-by-creator
+        UserName = overridden
+        Password = overridden
 
         <!-- Connection Pool Configuration -->
         maximumPoolSize = 20
@@ -34,11 +43,11 @@
         <!-- Transaction Management -->
         JtaManaged = false
 
-        <!-- Database Connection -->
+        <!-- Database Connection (placeholders, overridden by HikariDataSourceCreator) -->
         JdbcDriver = org.postgresql.Driver
-        JdbcUrl = ${STORE_DB_URL}
-        UserName = ${STORE_DB_USER}
-        Password = ${STORE_DB_PASSWORD}
+        JdbcUrl = jdbc:postgresql://localhost/overridden-by-creator
+        UserName = overridden
+        Password = overridden
 
         <!-- Connection Pool Configuration -->
         maximumPoolSize = 3

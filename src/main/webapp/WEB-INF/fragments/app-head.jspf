@@ -1,0 +1,6 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="api-base-path" content="${pageContext.request.contextPath}/api/v1">
+<%@ include file="/WEB-INF/fragments/i18n-head.jspf" %>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/design-system.css">
+<script src="${pageContext.request.contextPath}/assets/js/api.js" defer></script>

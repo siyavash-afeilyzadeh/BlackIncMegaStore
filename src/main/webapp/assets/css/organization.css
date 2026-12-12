@@ -1,0 +1,42 @@
+﻿.organization-notice { min-height: 1.4rem; }
+.organization-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); margin-block-end: var(--space-4); }
+.organization-toolbar h2 { margin-block: 0 0.35rem; }
+.organization-help { margin-block: var(--space-2); color: var(--color-muted); font-size: var(--font-size-sm); }
+.organization-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.organization-actions .app-button { min-height: 2.25rem; padding: 0.48rem 0.68rem; font-size: 0.78rem; }
+.organization-table td { vertical-align: middle; }
+.organization-status { display: inline-flex; align-items: center; border-radius: var(--radius-pill); padding: 0.25rem 0.65rem; font-size: var(--font-size-xs); font-weight: 650; }
+.organization-status[data-status="active"] { color: var(--color-success-ink); background: var(--color-success-bg); }
+.organization-status[data-status="inactive"], .organization-status[data-status="closed"], .organization-status[data-status="suspended"] { color: var(--color-muted); background: var(--color-neutral-soft); }
+.organization-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-2); margin-block-start: var(--space-4); }
+.organization-pager [data-page-summary] { margin-inline-end: auto; color: var(--color-muted); font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; }
+.organization-filter { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); margin-block: var(--space-3) var(--space-4); }
+.organization-filter label, .organization-fields label, .organization-membership-form label { display: grid; gap: 0.4rem; color: var(--color-label); font-size: var(--font-size-sm); font-weight: 550; }
+.organization-filter .app-control { min-width: min(18rem, 100%); }
+.organization-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); border: 0; margin: 0; padding: 0; }
+.organization-field--wide { grid-column: 1 / -1; }
+.organization-fields :is(input, textarea, select), .organization-membership-form input { width: 100%; min-width: 0; }
+.organization-membership-form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); margin-block: var(--space-4); }
+.organization-membership-form label { flex: 1 1 14rem; }
+.organization-empty { padding: var(--space-6); color: var(--color-muted); text-align: center; }
+.organization-dialog { width: min(46rem, calc(100vw - 2rem)); max-height: min(88vh, 54rem); overflow: auto; border: 1px solid var(--color-border); border-radius: var(--radius-panel); padding: clamp(1.2rem, 3vw, 2rem); color: var(--color-ink); background: var(--color-surface); box-shadow: var(--shadow-popover); }
+.organization-dialog::backdrop { background: var(--color-backdrop); backdrop-filter: blur(2px); }
+.organization-dialog h2 { margin-block: 0 var(--space-5); font-size: var(--font-size-heading); }
+.organization-dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); margin-block-start: var(--space-5); }
+.organization-details { display: grid; grid-template-columns: minmax(9rem, auto) minmax(0, 1fr); gap: var(--space-3) var(--space-5); }
+.organization-details dt { color: var(--color-muted); font-size: var(--font-size-sm); font-weight: 600; }
+.organization-details dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.organization-membership-form .app-button:focus-visible, .organization-actions .app-button:focus-visible, .organization-pager .app-button:focus-visible { box-shadow: var(--focus-ring); }
+@media (max-width: 760px) {
+    .organization-toolbar { align-items: stretch; }
+    .organization-toolbar > div { min-width: 0; }
+    .organization-actions { align-items: stretch; }
+    .organization-actions .app-button { flex: 1 1 auto; }
+    .organization-fields { grid-template-columns: minmax(0, 1fr); }
+    .organization-field--wide { grid-column: auto; }
+    .organization-details { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+    .organization-details dd { margin-block-end: var(--space-3); }
+    .organization-filter { align-items: stretch; }
+    .organization-filter label, .organization-filter .app-control { width: 100%; }
+    .organization-pager [data-page-summary] { flex: 1 0 100%; margin-inline-end: 0; }
+}

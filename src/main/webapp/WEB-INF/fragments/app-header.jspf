@@ -1,0 +1,6 @@
+<header class="app-header">
+    <div class="app-header__inner">
+        <h1><a href="${pageContext.request.contextPath}/">Black Inc Mega Store</a></h1>
+        <%@ include file="/WEB-INF/fragments/language-selector.jspf" %>
+    </div>
+</header>
