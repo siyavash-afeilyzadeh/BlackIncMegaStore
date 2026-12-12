@@ -19,9 +19,13 @@ public class HikariDataSourceCreator extends PoolDataSourceCreator {
 
     @Override
     public CommonDataSource pool(String name, String driver, Properties properties) {
+        DatabaseInitializer.ensureDatabaseExists();
         HikariDataSource pool = build(HikariDataSource.class, properties);
         pool.setPoolName(name);
         pool.setDriverClassName(driver);
+        pool.setJdbcUrl(EnvConfig.get("STORE_DB_URL"));
+        pool.setUsername(EnvConfig.get("STORE_DB_USER"));
+        pool.setPassword(EnvConfig.get("STORE_DB_PASSWORD"));
         return pool;
     }
 
