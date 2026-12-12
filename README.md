@@ -224,9 +224,16 @@ Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before
 
 ## License
 
-**License selection pending project-owner confirmation.** No license is asserted by this README. A license file should be added only after the project owner selects the license and confirms the legal copyright holder. Third-party components remain subject to their respective licenses.
+This project is licensed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 Siyavash Afeilyzadeh.
+
+The MIT License permits use, copying, modification, distribution, sublicensing, and commercial use, subject to its terms and conditions.
+
+Third-party components and dependencies remain subject to their respective licenses.
 
 ## Author and copyright holder
 
 - **Project:** BlackIncMegaStore
-- **Author / copyright holder:** _To be provided and confirmed by the project owner._
+- **Author / copyright holder:** Siyavash Afeilyzadeh
+- **License:** MIT
