@@ -16,7 +16,7 @@
 | loader transactional دپارتمان | انجام‌شده | `DepartmentDtoLoader` برای خواندن relation Lazy |
 | ابطال پس از commit موفق | انجام‌شده | `CacheInvalidation` با observer در AFTER_SUCCESS |
 | پاک‌کردن کش دپارتمان پس از ویرایش شعبه | انجام‌شده | DTO دپارتمان نام شعبه را دارد |
-| پاک‌سازی کلیدهای پروژه در startup | انجام‌شده | به‌دلیل database آموزشی create-drop |
+| پاک‌سازی کلیدهای پروژه در startup | انجام‌شده | پاک‌سازی prefix برنامه هنگام initialization |
 | fallback در خطای عملیات Redis | انجام‌شده | خطا log می‌شود؛ خواندن از database ادامه می‌یابد |
 | تنظیمات سادهٔ اتصال | انجام‌شده | فقط host و port؛ Redis در Compose موقت است |
 | تست hit/miss و TTL | انجام‌نشده | تست خودکار کش وجود ندارد |

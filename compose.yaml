@@ -1,0 +1,66 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: blackincmegastore:local
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      STORE_DB_URL: ${STORE_DB_URL:?Set STORE_DB_URL in .env}
+      STORE_DB_USER: ${STORE_DB_USER:?Set STORE_DB_USER in .env}
+      STORE_DB_PASSWORD: ${STORE_DB_PASSWORD:?Set STORE_DB_PASSWORD in .env}
+      STORE_REDIS_HOST: redis
+      STORE_REDIS_PORT: 6379
+      STORE_UPLOAD_DIR: /var/lib/blackinc/uploads
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    volumes:
+      - uploads-data:/var/lib/blackinc/uploads
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:19.0-alpine
+    environment:
+      POSTGRES_DB: ${STORE_DB_NAME:?Set STORE_DB_NAME in .env}
+      POSTGRES_USER: ${STORE_DB_USER:?Set STORE_DB_USER in .env}
+      POSTGRES_PASSWORD: ${STORE_DB_PASSWORD:?Set STORE_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    profiles:
+      - cache
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  uploads-data:

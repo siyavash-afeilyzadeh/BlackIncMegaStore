@@ -31,15 +31,23 @@ The TomEE process must receive these environment variables:
 | `STORE_DB_USER` | Database user |
 | `STORE_DB_PASSWORD` | Database password |
 
-The resource file uses these names as placeholders. A local `.env` file is not
-loaded automatically by TomEE or IntelliJ; configure the variables in the
-server run configuration or the process environment. Keep real credentials out
-of source control.
+`HikariDataSourceCreator` reads these values through `EnvConfig`, in this
+order: process environment, JVM system property, then a `.env` file. The file
+path may be selected with `STORE_ENV_FILE`; otherwise `EnvConfig` searches
+ancestor directories from its loaded class location. For containers and
+managed server deployments, provide the values to the TomEE process environment
+directly. Keep real credentials out of source control.
 
 ## Schema lifecycle warning
 
-The current persistence unit sets `hibernate.hbm2ddl.auto` to `create-drop`.
-Hibernate recreates the schema during startup and drops it when the persistence
-unit shuts down. This is suitable only for disposable local data. Use a
-versioned schema migration strategy and a non-destructive Hibernate setting
-before deploying with persistent data.
+The current persistence unit sets `hibernate.hbm2ddl.auto` to `update` and
+configures `META-INF/sql/security.sql` as a SQL load script. Schema updates are
+not a versioned migration strategy. Review SQL-load repeatability and back up
+existing data before deploying schema or configuration changes.
+
+`DatabaseInitializer`, called during TomEE datasource creation, checks for the
+database named in `STORE_DB_URL` and attempts to create it when absent. The
+application's configured database user must be able to connect to PostgreSQL's
+`postgres` database; if the target database is absent, the initializer also
+requires database-creation privileges. Docker Compose provisions the configured
+database through PostgreSQL's `POSTGRES_DB` initialization setting.

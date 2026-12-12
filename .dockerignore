@@ -1,0 +1,13 @@
+.git
+.idea
+target
+*.iml
+
+# Keep all local environment files out of build context; the example is safe.
+.env
+.env.*
+!.env.example
+
+# Local schema snapshots are not part of the image build or initialization.
+schema.sql
+

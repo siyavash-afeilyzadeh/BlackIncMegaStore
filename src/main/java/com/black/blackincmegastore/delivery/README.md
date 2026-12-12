@@ -133,11 +133,11 @@ it, ensure the table and `deleted` column exist and remove any duplicate active
 tracking numbers. The application maps violations of this index to a duplicate
 tracking-number business error.
 
-The current `persistence.xml` uses `hibernate.hbm2ddl.auto=create-drop`. When
-Hibernate recreates the schema, the partial index is dropped with the table;
-reapply the manual migration after each schema recreation. This schema mode
-also drops application data when the persistence unit shuts down, so it must be
-changed before using persistent data.
+The current `persistence.xml` uses `hibernate.hbm2ddl.auto=update`. Hibernate
+does not manage this partial index as a versioned migration. Apply and verify
+the manual migration against the target schema as part of a reviewed database
+change, and back up existing data before deployment. The persistence setting
+does not replace a migration and rollback plan.
 
 ## Verification status
 
